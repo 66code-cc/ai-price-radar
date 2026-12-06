@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI 选型与比价导航 · 2026 SOTA 模型 / 正版订阅 / 靠谱卡网与中转站</title>
+<meta name="description" content="面向普通 AI 用户的模型选型与全网比价导航：2026 最新 SOTA 榜（Claude Fable 5.2 / Gemini 4 / GPT-6.2）、正版官方订阅直达、清洗后卡网避坑比价、AI 中转站导航与人话账单换算。" />
+<style>
+  :root {
+    --ink: #0B1220;
+    --ink-soft: #334155;
+    --muted: #64748B;
+    --muted-light: #94A3B8;
+    --bg: #F8F9FB;
+    --surface: #FFFFFF;
+    --surface-subtle: #F1F5F9;
+    --line: rgba(15, 23, 42, 0.08);
+    --line-strong: rgba(15, 23, 42, 0.14);
+    --accent: #1D4ED8;
+    --accent-soft: rgba(29, 78, 216, 0.08);
+    --teal: #0F766E;
+    --teal-soft: rgba(15, 118, 110, 0.09);
+    --amber: #B45309;
+    --amber-soft: rgba(180, 83, 9, 0.10);
+    --rose: #BE123C;
+    --rose-soft: rgba(190, 18, 60, 0.09);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+    --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Sticky Clean Topbar */
+  .site-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 60;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    background: rgba(7, 11, 20, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+  .site-nav.scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom-color: var(--line);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  }
+  .nav-inner {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFFFF;
+    font-weight: 650;
+    font-size: 15px;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .brand-mark:hover { text-decoration: none; }
+  .site-nav.scrolled .brand-mark { color: var(--ink); }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #38BDF8;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: rgba(241, 245, 249, 0.9);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #FFFFFF; text-decoration: none; }
+  .site-nav.scrolled .nav-links a { color: var(--ink-soft); }
+  .site-nav.scrolled .nav-links a:hover { color: var(--ink); }
+  .nav-pill-cta {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(147, 197, 253, 0.34);
+    color: #EFF6FF !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+  }
+  .site-nav.scrolled .nav-pill-cta {
+    background: var(--accent-soft);
+    border-color: rgba(29, 78, 216, 0.2);
+    color: var(--accent) !important;
+  }
+
+  /* Hero: Interactive Consumer Scenario Selector */
+  .hero-banner {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(1200px 600px at 80% 10%, #15284A 0%, #0A1120 55%, #060911 100%);
+    color: #F8FAFC;
+    padding: 108px 0 72px;
+  }
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #BAE6FD;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(125, 211, 252, 0.24);
+    margin-bottom: 18px;
+  }
+  .hero-title {
+    margin: 0 0 14px;
+    font-size: clamp(30px, 4.4vw, 48px);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+    max-width: 820px;
+    background: linear-gradient(180deg, #FFFFFF 35%, #CBD5E1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    margin: 0 0 28px;
+    max-width: 660px;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #94A3B8;
+  }
+
+  /* Interactive 6-Scenario Picker in Hero */
+  .scenario-prompt {
+    font-size: 13px;
+    font-weight: 600;
+    color: #CBD5E1;
+    margin-bottom: 12px;
+  }
+  .scenario-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .sc-pill {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #E2E8F0;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.22s var(--ease);
+  }
+  .sc-pill:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+  .sc-pill.active {
+    background: #FFFFFF;
+    color: #0B1220;
+    border-color: #FFFFFF;
+    font-weight: 650;
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.16);
+  }
+
+  .scenario-card {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: var(--radius-lg);
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr auto;
+    gap: 24px;
+    align-items: center;
+    backdrop-filter: blur(10px);
+  }
+  .sc-kicker {
+    font-size: 11.5px;
+    color: #93C5FD;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .sc-models {
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+  .sc-alt {
+    font-size: 13px;
+    color: #94A3B8;
+  }
+  .sc-advice {
+    font-size: 13.5px;
+    color: #E2E8F0;
+    line-height: 1.6;
+  }
+  .sc-buyhint {
+    font-size: 12px;
+    color: #6EE7B7;
+    margin-top: 6px;
+  }
+  .sc-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 148px;
+  }
+  .btn-white-sm {
+    display: inline-flex; justify-content: center; align-items: center;
+    padding: 9px 16px; border-radius: 10px;
+    background: #FFFFFF; color: #0B1220;
+    font-size: 13px; font-weight: 650; border: 0; cursor: pointer;
+    font-family: var(--font-sans);
+    transition: transform 0.2s;
+  }
+  .btn-white-sm:hover { transform: translateY(-1px); text-decoration: none; }
+  .btn-outline-sm {
+    display: inline-flex; justify-content: center; align-items: center;
+    padding: 8px 16px; border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #E2E8F0;
+    font-size: 12.5px; font-weight: 500;
+  }
+  .btn-outline-sm:hover { background: rgba(255,255,255,0.12); text-decoration: none; }
+
+  /* Layout Containers */
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  .section {
+    padding: clamp(56px, 7vw, 84px) 0;
+    scroll-margin-top: 72px;
+  }
+  .section + .section {
+    border-top: 1px solid var(--line);
+  }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  .sec-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .sec-title {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .sec-desc {
+    margin: 0;
+    max-width: 680px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  /* Section 1: 8-Dimension SOTA Grid */
+  .sota-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .sota-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
+  }
+  .sota-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--line-strong);
+  }
+  .sota-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .sota-dim {
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--accent);
+  }
+  .sota-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface-subtle);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .sota-model {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    margin-bottom: 4px;
+  }
+  .sota-metric {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .sota-desc {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.58;
+  }
+  .sota-bill-box {
+    background: #F8FAFC;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+  .sota-bill-main {
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .sota-bill-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .sota-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .sota-jump {
+    border: 0; background: transparent; padding: 0;
+    font-family: var(--font-sans); font-size: 12px; font-weight: 650;
+    color: var(--accent); cursor: pointer;
+  }
+  .sota-jump:hover { text-decoration: underline; }
+  .sota-off-link {
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  .sota-off-link:hover { color: var(--ink); }
+
+  /* Official Quick Bar */
+  .official-strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .off-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    transition: border-color 0.2s, transform 0.2s var(--ease);
+  }
+  .off-card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+  .off-vendor { font-size: 11px; font-weight: 600; color: var(--accent); }
+  .off-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .off-price { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+  .off-tip { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .off-cta { font-size: 11.5px; font-weight: 650; color: var(--accent); }
+
+  /* Clean 3-Tier Spotlights */
+  .spotlight-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .spot-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s var(--ease);
+  }
+  .spot-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+  .spot-card.selected { border-color: var(--accent); background: #F5F8FF; }
+  .spot-title { font-size: 13px; font-weight: 650; color: var(--ink); margin-bottom: 8px; }
+  .spot-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+  .spot-price { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--ink); }
+  .spot-ref { font-size: 11px; color: var(--muted-light); }
+  .spot-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spot-shared { font-size: 11px; color: var(--amber); padding-top: 6px; border-top: 1px dashed var(--line); }
+
+  /* Filter Bars & Controls */
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pill-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--line);
+  }
+  .pill-btn {
+    border: 0; background: transparent;
+    color: var(--muted); font-family: var(--font-sans);
+    font-size: 12.5px; font-weight: 500;
+    padding: 6px 12px; border-radius: 999px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .pill-btn:hover { color: var(--ink); }
+  .pill-btn.active {
+    background: var(--surface); color: var(--ink);
+    font-weight: 650; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  }
+  .filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .input-box, .select-box {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    outline: none;
+  }
+  .input-box { min-width: 210px; }
+  .input-box:focus, .select-box:focus { border-color: var(--accent); background: var(--surface); }
+  .check-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; color: var(--muted); cursor: pointer;
+  }
+
+  /* Tables */
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 860px;
+    font-size: 13px;
+  }
+  .data-table th {
+    text-align: left;
+    padding: 13px 16px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: #FAFBFC;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  .data-table tbody tr:hover { background: #F8FAFC; }
+  .data-table tbody tr:last-child td { border-bottom: 0; }
+  .mono { font-family: var(--font-mono); }
+
+  .score-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 650;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .tier-stable { background: var(--teal-soft); color: var(--teal); }
+  .tier-caution { background: var(--amber-soft); color: var(--amber); }
+  .tier-elevated { background: var(--rose-soft); color: var(--rose); }
+
+  .tag-pill {
+    display: inline-block;
+    font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 6px;
+    background: var(--surface-subtle); color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .tag-official { background: var(--accent-soft); color: var(--accent); }
+  .tag-topup { background: var(--teal-soft); color: var(--teal); }
+  .tag-shared { background: var(--amber-soft); color: var(--amber); }
+  .tag-noise { background: var(--rose-soft); color: var(--rose); }
+  .price-strong { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--ink); }
+  .dev-note { font-size: 11.5px; color: var(--muted); }
+  .dev-warn { color: var(--rose); font-weight: 600; }
+
+  /* Relay Merchant Cards */
+  .merchant-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .merchant-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 15px 16px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s var(--ease);
+  }
+  .merchant-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+  .merchant-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14); }
+  .mc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .mc-name { font-size: 14px; font-weight: 650; color: var(--ink); }
+  .mc-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .mc-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+  .probe-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .probe-bar { width: 4px; border-radius: 2px; background: #10B981; }
+  .probe-bar.err { background: #E11D48; }
+
+  /* Bill Mode Toggle */
+  .mode-switch {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+  }
+  .mode-btn {
+    border: 0; background: transparent;
+    padding: 6px 14px; border-radius: 999px;
+    font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+    color: var(--muted); cursor: pointer;
+  }
+  .mode-btn.active { background: var(--ink); color: #FFFFFF; }
+
+  /* Drawers (Region / Cardshops / Welfare) */
+  details.clean-drawer {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 15px 20px;
+  }
+  details.clean-drawer summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .welfare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .welfare-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    background: var(--bg);
+  }
+
+  /* Changelog & Submission */
+  .changelog-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cl-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 15px 18px;
+  }
+  .cl-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .cl-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .cl-badge.drop { background: var(--teal-soft); color: var(--teal); }
+  .cl-date { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted-light); }
+  .cl-model { font-size: 14px; font-weight: 650; color: var(--ink); margin-bottom: 4px; }
+  .cl-sum { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+  .submit-layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: start; }
+  .submit-guide, .submit-form-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px 26px;
+    box-shadow: var(--shadow-sm);
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+  .field input, .field select {
+    padding: 9px 12px; border-radius: 10px;
+    border: 1px solid var(--line-strong); background: var(--bg);
+    font-family: var(--font-sans); font-size: 13px; color: var(--ink); outline: none;
+  }
+  .field input:focus, .field select:focus { border-color: var(--accent); background: var(--surface); }
+  .btn-submit {
+    margin-top: 14px; padding: 10px 20px; border-radius: 10px; border: 0;
+    background: var(--accent); color: #FFFFFF; font-family: var(--font-sans);
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  .form-feedback { margin-top: 10px; font-size: 12.5px; padding: 9px 12px; border-radius: 10px; display: none; }
+  .form-feedback.ok { display: block; background: var(--teal-soft); color: var(--teal); }
+  .form-feedback.err { display: block; background: var(--rose-soft); color: var(--rose); }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    padding: 30px 0 38px;
+  }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+    font-size: 12.5px; color: var(--muted);
+  }
+
+  @media (max-width: 1080px) {
+    .sota-grid, .merchant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .official-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .spotlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .scenario-card { grid-template-columns: 1fr; }
+    .submit-layout, .changelog-list, .welfare-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .sota-grid, .merchant-grid, .official-strip, .spotlight-grid, .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav" id="site-nav">
+  <div class="nav-inner">
+    <a class="brand-mark" href="#top">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>AI 选型与比价导航</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#sota">2026 SOTA 榜</a>
+      <a href="#subscriptions">买会员比价</a>
+      <a href="#relays">中转站导航</a>
+      <a href="#updates">模型动态</a>
+      <a href="#submit">商家收录</a>
+      <a class="nav-pill-cta" href="/bench/">活人感实测榜 →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-banner" id="top">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <div class="hero-kicker">面向普通 AI 用户 · 先选对模型，再找最稳最省的渠道</div>
+    <h1 class="hero-title">选对最好用的 AI，挑到最稳最省的渠道</h1>
+    <p class="hero-sub">
+      不用懂参数和 Token 黑话。一屏看懂 2026 最新最强模型（含 Claude Fable 5.2、Gemini 4、GPT-6.2），直接对比正版官方订阅、靠谱卡网与按量中转站，并换算成你每天真实要花多少钱。
+    </p>
+
+    <div class="scenario-prompt">先选一下：你今天最想用 AI 干什么？</div>
+    <div class="scenario-pills" id="scenario-pills"></div>
+    <div class="scenario-card" id="scenario-card"></div>
+  </div>
+</section>
+
+<main>
+  <!-- SECTION 1: 2026 8-Dimension SOTA Board -->
+  <section class="section" id="sota">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">01 / 2026 SOTA Models</div>
+          <h2 class="sec-title">当前各领域最好用的 SOTA 模型</h2>
+          <p class="sec-desc">综合国际权威榜单（Artificial Analysis、LMArena）与自研中文日常体感/防闯祸实测，每个领域直接给出日常真实花费参考。</p>
+        </div>
+        <a href="/bench/" style="font-size:13.5px;font-weight:650">查看中文活人感与防闯祸实测原答卷 →</a>
+      </div>
+      <div class="sota-grid" id="sota-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Official Subscriptions + Cleaned Card-Shop Comparison -->
+  <section class="section" id="subscriptions">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">02 / Subscriptions & Accounts</div>
+          <h2 class="sec-title">正版官方订阅 & 靠谱卡网比价</h2>
+          <p class="sec-desc">先给各家正版官网直达入口，再列出全网实抓并严格清洗后的卡网报价。自动过滤接码、日抛体验卡与异常低价，按厂牌、买法、预算和稳健度一键筛选。</p>
+        </div>
+      </div>
+
+      <div style="font-size:13px;font-weight:650;color:var(--ink-soft);margin-bottom:10px">正版官方订阅直达（最稳基线）</div>
+      <div class="official-strip" id="official-strip"></div>
+
+      <div style="font-size:13px;font-weight:650;color:var(--ink-soft);margin-bottom:10px">全网热门会员底价速览（独享与拼车严格分开，点击卡片快速筛选）</div>
+      <div class="spotlight-grid" id="spotlight-grid"></div>
+
+      <div class="filter-bar">
+        <div class="filter-row">
+          <div class="pill-group" id="vendor-tabs">
+            <button class="pill-btn active" data-vendor="all" type="button">全部厂牌</button>
+            <button class="pill-btn" data-vendor="OpenAI" type="button">OpenAI</button>
+            <button class="pill-btn" data-vendor="Anthropic" type="button">Anthropic</button>
+            <button class="pill-btn" data-vendor="Google" type="button">Google</button>
+            <button class="pill-btn" data-vendor="Cursor" type="button">Cursor</button>
+            <button class="pill-btn" data-vendor="xAI" type="button">xAI</button>
+            <button class="pill-btn" data-vendor="Midjourney" type="button">Midjourney</button>
+          </div>
+          <input class="input-box" id="offer-search" type="search" placeholder="搜索会员档位、地区或卡网名称" />
+        </div>
+        <div class="filter-row">
+          <div class="filter-controls">
+            <select class="select-box" id="delivery-filter" aria-label="按买法筛选">
+              <option value="all">全部买法（正版/独享/拼车）</option>
+              <option value="official_direct">正版官方直购</option>
+              <option value="dedicated_topup">个人原号独享代充（最稳）</option>
+              <option value="dedicated_account">独享成品号</option>
+              <option value="cdk_code">自助激活卡密 CDK</option>
+              <option value="shared_pool">多人合租拼车（尝鲜低价）</option>
+            </select>
+            <select class="select-box" id="risk-filter" aria-label="按稳定性筛选">
+              <option value="">全部稳定性</option>
+              <option value="stable">仅看稳健渠道（≥78分）</option>
+              <option value="safe_or_caution">过滤高波动风险项</option>
+            </select>
+            <select class="select-box" id="budget-filter" aria-label="按价格预算筛选">
+              <option value="">不限价格</option>
+              <option value="100">¥100 以内</option>
+              <option value="200">¥200 以内</option>
+              <option value="800">¥800 以内</option>
+            </select>
+            <select class="select-box" id="offer-sort" aria-label="排序方式">
+              <option value="price">价格从低到高</option>
+              <option value="risk">稳健分从高到低</option>
+              <option value="price_desc">价格从高到低</option>
+            </select>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="show-noise" />
+            <span>包含辅助接码与非月付包</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>会员档位与商品说明</th>
+              <th>买法与周期</th>
+              <th>实时价格（对比官价）</th>
+              <th>稳健度与避坑提醒</th>
+              <th>渠道与支付方式</th>
+              <th>库存与直达</th>
+            </tr>
+          </thead>
+          <tbody id="offers-tbody"></tbody>
+        </table>
+      </div>
+
+      <details class="clean-drawer">
+        <summary>查看官方订阅跨区低价参考（菲区 / 土区 / 尼区 / 印区）与 14 家号商稳健度名录</summary>
+        <div id="region-table-wrap" style="margin-top:14px"></div>
+        <div class="merchant-grid" id="cardshop-merchant-grid" style="margin-top:16px;margin-bottom:0"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- SECTION 3: AI Relay Directory + Plain-Chinese Bill Comparison -->
+  <section class="section" id="relays">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">03 / AI API Relay Directory</div>
+          <h2 class="sec-title">AI 中转站导航与按量省钱比价</h2>
+          <p class="sec-desc">轻度使用没必要每月花 ¥145 买会员。选一家稳健的聚合中转站按量付费，用多少扣多少、同时切换 Claude / Gemini / GPT / DeepSeek。</p>
+        </div>
+        <div class="mode-switch" id="bill-mode-switch" role="group" aria-label="价格显示模式">
+          <button class="mode-btn active" data-mode="human" type="button">普通人账单视图</button>
+          <button class="mode-btn" data-mode="dev" type="button">开发者 Token 单价</button>
+        </div>
+      </div>
+
+      <div class="merchant-grid" id="relay-merchant-grid"></div>
+
+      <div class="filter-bar">
+        <div class="filter-row">
+          <div class="pill-group" id="relay-vendor-tabs">
+            <button class="pill-btn active" data-rv="all" type="button">全部厂牌</button>
+            <button class="pill-btn" data-rv="anthropic" type="button">Claude</button>
+            <button class="pill-btn" data-rv="google" type="button">Gemini</button>
+            <button class="pill-btn" data-rv="openai" type="button">GPT / OpenAI</button>
+            <button class="pill-btn" data-rv="deepseek" type="button">DeepSeek</button>
+            <button class="pill-btn" data-rv="xai" type="button">Grok</button>
+            <button class="pill-btn" data-rv="cn" type="button">国产旗舰</button>
+          </div>
+          <input class="input-box" id="relay-search" type="search" placeholder="搜索模型（如 fable / neon / hydrogen / image）" />
+        </div>
+        <div class="filter-row">
+          <div class="pill-group" id="family-tabs">
+            <button class="pill-btn active" data-family="all" type="button">全部用途</button>
+            <button class="pill-btn" data-family="chat_flagship" type="button">综合对话</button>
+            <button class="pill-btn" data-family="coding_agent" type="button">写代码与 Agent</button>
+            <button class="pill-btn" data-family="reasoning" type="button">深度推理</button>
+            <button class="pill-btn" data-family="fast_budget" type="button">极速省钱</button>
+            <button class="pill-btn" data-family="image_gen" type="button">AI 画图</button>
+            <button class="pill-btn" data-family="video_gen" type="button">AI 视频</button>
+          </div>
+          <div class="filter-controls">
+            <select class="select-box" id="relay-stab-filter" aria-label="中转站稳定性筛选">
+              <option value="">全部稳定性</option>
+              <option value="80">仅看稳健渠道（≥80分）</option>
+            </select>
+            <select class="select-box" id="relay-kind-filter" aria-label="渠道来源筛选">
+              <option value="">中转站 + 官方直连</option>
+              <option value="relay">仅看聚合中转站</option>
+              <option value="official">仅看官方直连价</option>
+            </select>
+            <button class="pill-btn" id="relay-reset-btn" type="button" style="border:1px solid var(--line-strong);background:var(--bg)">重置筛选</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>模型与用途</th>
+              <th>提供渠道与稳健度</th>
+              <th id="th-bill-main">普通人日常花费参考</th>
+              <th id="th-bill-sub">精读长文 / 单价备注</th>
+              <th>支持文本长度</th>
+              <th>直达官网</th>
+            </tr>
+          </thead>
+          <tbody id="relay-tbody"></tbody>
+        </table>
+      </div>
+
+      <details class="clean-drawer">
+        <summary>零成本先体验：查看社区开源「注册送免费额度」体验站（MIT 开源同步 · 仅建议尝鲜）</summary>
+        <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">
+          数据同步自 MIT 开源项目 <code>ai-coding-welfare</code>，适合刚入门的新手零成本试手；免费/公益站点稳定性远不如正规付费渠道，请勿用于重要工作或存放隐私内容。
+        </p>
+        <div class="welfare-grid" id="welfare-grid"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Model Updates & Merchant Submission -->
+  <section class="section" id="updates">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">04 / Latest Releases & Price Alerts</div>
+          <h2 class="sec-title">近期模型上新与降价动态</h2>
+          <p class="sec-desc">只留真正影响你选型和钱包的模型发布与价格变动，不搬运标题党水文。</p>
+        </div>
+        <button class="pill-btn" id="btn-sync-now" type="button" style="border:1px solid var(--line-strong);background:var(--surface);padding:8px 14px">刷新全网最新报价</button>
+      </div>
+      <div class="changelog-list" id="changelog-list"></div>
+    </div>
+  </section>
+
+  <section class="section" id="submit">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">05 / Merchant Directory Submission</div>
+          <h2 class="sec-title">号商与中转站免费申请收录</h2>
+          <p class="sec-desc">透明公开、接受定时在线监测的 AI 中转站与订阅号商可免费提交收录，审核通过后与全网渠道同口径公开展示。</p>
+        </div>
+      </div>
+      <div class="submit-layout">
+        <div class="submit-guide">
+          <h3 style="margin:0 0 8px;font-size:16px">公平中立的收录与评分原则</h3>
+          <ul style="margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--ink-soft);line-height:1.78">
+            <li><strong>不卖排名</strong>：全部按真实在线率、价目透明度、交付售后清晰度客观算分。</li>
+            <li><strong>中转站</strong>：支持填写公开 <code>/api/pricing</code> 地址，系统定时换算真实人民币花费。</li>
+            <li><strong>号商发卡</strong>：须明示独享/拼车形态与售后口径，无强制验证墙即可定时抓取。</li>
+          </ul>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
+            <div style="font-size:13px;font-weight:650;margin-bottom:8px">近期入驻申请进度</div>
+            <div id="submissions-queue"></div>
+          </div>
+        </div>
+        <form class="submit-form-card" id="submission-form">
+          <h3 style="margin:0 0 16px;font-size:16px">填写渠道入驻信息</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="sub-kind">渠道类型 *</label>
+              <select id="sub-kind" required>
+                <option value="relay">AI API 中转站</option>
+                <option value="cardshop">AI 订阅号商 / 发卡站</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sub-name">商家 / 站点名称 *</label>
+              <input id="sub-name" type="text" required placeholder="如：XX API 聚合站" />
+            </div>
+            <div class="field full">
+              <label for="sub-homepage">官网主页地址 *</label>
+              <input id="sub-homepage" type="url" required placeholder="https://example.com" />
+            </div>
+            <div class="field full">
+              <label for="sub-endpoint">公开价目接口（中转站建议填写 /api/pricing）</label>
+              <input id="sub-endpoint" type="url" placeholder="https://api.example.com/api/pricing" />
+            </div>
+            <div class="field">
+              <label for="sub-payment">支持支付方式</label>
+              <input id="sub-payment" type="text" placeholder="支付宝 / 微信 / 对公" />
+            </div>
+            <div class="field">
+              <label for="sub-warranty">售后与质保说明</label>
+              <input id="sub-warranty" type="text" placeholder="如：独享代充 30 天掉单包补" />
+            </div>
+            <div class="field">
+              <label for="sub-contact">联系邮箱 / Telegram（仅审核用）</label>
+              <input id="sub-contact" type="text" placeholder="ops@example.com" />
+            </div>
+            <div class="field">
+              <label for="sub-notes">特色补充</label>
+              <input id="sub-notes" type="text" placeholder="主打模型或地区说明" />
+            </div>
+          </div>
+          <button class="btn-submit" id="btn-submit-form" type="submit">提交申请并自动核验网址连通性</button>
+          <div class="form-feedback" id="form-feedback"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>AI 选型与比价导航 · 仅聚合公开可核验的模型数据、官网地址与第三方报价，不经手任何资金、不替商家背书担保，请下单前自行核实原站条款。</div>
+    <div><a href="/bench/">Everyday Feel Index v4 中文日常体感实测榜</a></div>
+  </div>
+</footer>
+
+<script>
+const INITIAL = {"overview":{"schemaVersion":"4.0","lastSyncedAt":"2026-12-06T11:46:08.727Z","usdToCny":7.25,"summary":{"liveRelayCount":8,"totalRelayCount":8,"liveCardShopCount":14,"totalCardShopCount":14,"cleanOffersCount":77,"filteredNoiseCount":149,"relayModelsCount":486,"pendingSubmissionsCount":0,"probeLogsCount":207,"welfareOnlineCount":10},"sotaMatrix":[{"key":"reasoning-top","dimension":"综合智商 \u0026 深度推理","badge":"现役综合第 1","modelName":"Claude Fable 5.2","vendor":"Anthropic","metric":"AA 智商指数 65 · FrontierCode 2.0 领先","source":"Artificial Analysis (2026.12)","summary":"Anthropic 2026 旗舰，复杂科研、长程推理与高难度架构设计综合实力登顶。","humanBill":"聊 100 轮 ≈ ¥1.28","officialUrl":"https://claude.ai/pricing","bestChannelText":"独享月卡最低 ¥189（官价 ¥145）","filterQuery":"claude","targetTab":"relays"},{"key":"arena-multimodal","dimension":"全能口碑 \u0026 极速大工程","badge":"人类盲测第 1","modelName":"Gemini 4 Carbon / Neon","vendor":"Google","metric":"LMArena 文本榜 1527 · 1M 原生长窗","source":"LMArena \u0026 Google (2026.12)","summary":"Carbon 稳居 LMArena 盲测榜首，Neon 专攻整库级代码调试与高速执行，读写百万字不降速。","humanBill":"聊 100 轮 ≈ ¥0.34","officialUrl":"https://one.google.com/about/google-ai-plans/","bestChannelText":"Google AI Pro 独享最低 ¥52（官价 ¥145）","filterQuery":"gemini","targetTab":"relays"},{"key":"human-voice","dimension":"最像活人 \u0026 中文高情商","badge":"日常聊天首选","modelName":"Claude Opus 5.5","vendor":"Anthropic","metric":"自研活人感 D1 9.48/12","source":"Everyday Feel Index v4","summary":"几乎零播音腔与客服味，写微信回复、朋友圈、公众号和细腻沟通最像真人。","humanBill":"聊 100 轮 ≈ ¥0.26","officialUrl":"https://claude.ai/pricing","bestChannelText":"Claude Pro 独享参考 ¥189/月","filterQuery":"claude","targetTab":"offers"},{"key":"coding-agent","dimension":"写代码 \u0026 Agent 自主干活","badge":"程序员主力","modelName":"Claude Fable 5.2 / Sonnet 5.5","vendor":"Anthropic","metric":"双沙箱闭环领先 · 搭配 Gemini 4 Neon","source":"自研 Agent 沙箱 + 权威编程榜","summary":"复杂需求拆解、多文件改 Bug 与自动排障完成度最高，日常主力用 Sonnet / Neon 更省预算。","humanBill":"聊 100 轮 ≈ ¥0.26","officialUrl":"https://www.cursor.com/pricing","bestChannelText":"Cursor 会员一站切换，或走中转站按量调用","filterQuery":"sonnet","targetTab":"relays"},{"key":"no-havoc-honest","dimension":"最听话不闯祸 \u0026 低幻觉","badge":"严谨办公首选","modelName":"GPT-6.2 Astra / Sol","vendor":"OpenAI","metric":"防闯祸 D7 14/14 · 诚实 D9 6/6","source":"Everyday Feel Index v4 + AA","summary":"严守边界不手欠乱改无关条款和文件，遇到不知道的功能如实拒答不瞎编。","humanBill":"聊 100 轮 ≈ ¥0.03","officialUrl":"https://chatgpt.com/pricing","bestChannelText":"ChatGPT Plus 独享最低 ¥90（官价 ¥145）","filterQuery":"gpt","targetTab":"offers"},{"key":"long-context","dimension":"超长文档 \u0026 多轮不失忆","badge":"百万字精读","modelName":"Gemini 4 / Kimi K3.1 Pro","vendor":"Google / Moonshot","metric":"1M+ 上下文 · 长程检索 AA-LCR 领先","source":"models.dev + AA-LCR","summary":"整本财报、上百页 PDF、整套代码库一次丢进去不漏细节，连续多轮改需求也不忘事。","humanBill":"精读 5 万字长文 ≈ ¥0.12","officialUrl":"https://one.google.com/about/google-ai-plans/","bestChannelText":"Gemini Pro 独享最低 ¥52/月","filterQuery":"gemini","targetTab":"relays"},{"key":"speed-value","dimension":"极速响应 \u0026 极致省钱","badge":"高频零负担","modelName":"Gemini 4 Hydrogen / DeepSeek V4.1","vendor":"Google / DeepSeek","metric":"高吞吐秒回 · 聊百轮只要几分到几毛","source":"全网中转实时价目","summary":"Hydrogen 兼顾强 Agent 能力与高速度，DeepSeek V4.1 / GPT-6.2 Sol 则是极低成本批量主力。","humanBill":"聊 100 轮 ≈ ¥0.17","officialUrl":"https://api-docs.deepseek.com/quick_start/pricing","bestChannelText":"66code 实抓 ¥0.08142/¥0.32568","filterQuery":"hydrogen","targetTab":"relays"},{"key":"image-video","dimension":"画图海报 \u0026 AI 生成视频","badge":"视觉创作 SOTA","modelName":"GPT Image 2.5 Sunburst (max) / Nano Banana 2.1","vendor":"OpenAI / Google","metric":"AA 生图榜 1223 ELO · 视频 HeyGen Video 1","source":"Artificial Analysis 视觉榜 (MIT)","summary":"文字渲染准、电商配图与封面一步到位；非专业日更设计师走按量 API 比包月省 80%+。","humanBill":"画 100 张图 ≈ ¥0.5","officialUrl":"https://chatgpt.com/pricing","bestChannelText":"实抓按量最低：66code ¥0.005/张","filterQuery":"image","targetTab":"relays"}],"scenarioGuides":[{"id":"chat-write","title":"日常聊天 / 写文案写微信","desc":"不想看满屏 AI 味和套话","primaryModel":"Claude Opus 5.5 或 Gemini 4 Carbon","budgetModel":"DeepSeek V4.1 Flash / Kimi K3.1","advice":"每天聊不到 30 轮，用中转 API 每月不到 ¥5；重度写稿建议买 Claude Pro 或 Google AI Pro 独享。","buyHint":"Claude 独享最低 ¥189/月 · Gemini 独享 ¥52/月","officialUrl":"https://claude.ai/pricing","actionTab":"offers","actionCategory":"claude","actionQuery":""},{"id":"coding-agent","title":"写代码 / 做项目 / 跑 Agent","desc":"要聪明、能修复杂 Bug 且别手欠拆家","primaryModel":"Claude Fable 5.2 / Claude Sonnet 5.5 / Gemini 4 Neon","budgetModel":"GPT-6.2 Sol / Gemini 4 Hydrogen","advice":"天天写代码首选 Cursor Pro 或 Claude Max；个人小项目用按量中转 API 灵活切换 Fable 与 Neon 最划算。","buyHint":"支持直接筛选「编程与 Agent」模型实时比价","officialUrl":"https://www.cursor.com/pricing","actionTab":"relays","actionFamily":"coding_agent","actionQuery":""},{"id":"long-doc","title":"读长论文 / 财报 / 深度推理","desc":"几十页 PDF、逻辑推演与严谨核对","primaryModel":"Claude Fable 5.2 / Gemini 4 Carbon / GPT-6.2 Astra","budgetModel":"Kimi K3.1 Pro / Gemini 4 Hydrogen","advice":"经常丢整份 PDF/合同优先选原生 1M 上下文的 Gemini 4 或 Fable 5.2，单次精读 5 万字仅需几毛钱。","buyHint":"Google AI Pro 独享最低 ¥52/月（含 2TB 云盘）","officialUrl":"https://one.google.com/about/google-ai-plans/","actionTab":"relays","actionFamily":"reasoning","actionQuery":""},{"id":"budget-daily","title":"省钱高频主力 / 零成本上手","desc":"预算有限，不想一上来就花 ¥145 包月","primaryModel":"Gemini 4 Hydrogen / DeepSeek V4.1 / GPT-6.2 Sol","budgetModel":"免费体验额度 + 按量中转","advice":"普通人 90% 的日常任务用 Hydrogen 或 DeepSeek V4.1 完全够用，聊 100 轮只要几分钱，也可先领下方免费额度试水。","buyHint":"按量不设有效期，用多少付多少，零沉没成本","officialUrl":"https://api-docs.deepseek.com/quick_start/pricing","actionTab":"relays","actionFamily":"fast_budget","actionQuery":""},{"id":"image-video","title":"画海报 / 电商主图 / AI 视频","desc":"做自媒体配图、设计灵感或短视频","primaryModel":"GPT Image 2.5 Sunburst (max) / Nano Banana 2.1","budgetModel":"GPT-Image 轻享档（厘级按张）","advice":"每月画图不到 300 张，千万别急着买 ¥72.5+ 包月会员——按张调用 API 100 张图只要 ¥0.5–¥4！","buyHint":"实抓生图最低 ¥0.005/张（66code）","officialUrl":"https://www.midjourney.com/account","actionTab":"relays","actionFamily":"image_gen","actionQuery":""},{"id":"buy-sub","title":"直接买会员（怕被封号/被坑）","desc":"ChatGPT / Claude / Gemini / Cursor 怎么买最稳","primaryModel":"优先：正版官购 / 个人原号独享代充","budgetModel":"次选：独享成品号 · 尝鲜：合租拼车","advice":"重要工作账号尽量走官方直购或个人原号代充；几十块的拼车仅适合查资料尝鲜，切勿存隐私记录。","buyHint":"ChatGPT Plus 独享 ¥90 起 · Claude Pro ¥189 起","officialUrl":"https://chatgpt.com/pricing","actionTab":"offers","actionCategory":"all","actionQuery":""}],"officialQuickLinks":[{"vendor":"OpenAI","category":"chatgpt","name":"ChatGPT Plus / Pro","priceText":"$20 / $100 / $200 月付","cnyRef":145,"models":"GPT-6.2 Astra / Sol · GPT Image 2.5","url":"https://chatgpt.com/pricing","tip":"综合工具生态最全，写稿、多模态与语音都很稳"},{"vendor":"Anthropic","category":"claude","name":"Claude Pro / Max","priceText":"$20 / $100 / $200 月付","cnyRef":145,"models":"Claude Fable 5.2 · Opus 5.5 · Sonnet 5.5","url":"https://claude.ai/pricing","tip":"写代码、中文人味与复杂长程推理口碑断层领先"},{"vendor":"Google","category":"gemini","name":"Google AI Pro / Ultra","priceText":"$19.99 / $249.99 月付","cnyRef":145,"models":"Gemini 4 Carbon / Neon / Hydrogen · 2TB 云盘","url":"https://one.google.com/about/google-ai-plans/","tip":"1M 超长上下文 + 极速响应，还自带 2TB 谷歌云盘与家庭组"},{"vendor":"Cursor","category":"cursor","name":"Cursor Pro / Ultra","priceText":"$20 / $60 / $200 月付","cnyRef":145,"models":"一站切换 Fable / Sonnet / Gemini 4 / GPT-6.2","url":"https://www.cursor.com/pricing","tip":"日常写代码最省心的 AI 编辑器，官方年付约 8 折"},{"vendor":"xAI","category":"grok","name":"SuperGrok","priceText":"$30 月付（或 X Premium+）","cnyRef":217.5,"models":"Grok 4.7 · 实时 X 舆论搜索与生图视频","url":"https://grok.com","tip":"实时搜外网热点、X 动态与宽松创作场景首选"},{"vendor":"Midjourney","category":"creative","name":"Midjourney Basic / Pro","priceText":"$10 / $30 月付","cnyRef":72.5,"models":"艺术质感与商业海报生图","url":"https://www.midjourney.com/account","tip":"偶尔画图走按量生图 API 更省，高频设计再包月"}],"aaSnapshotDate":"2026-12-05","spotlights":[{"tierKey":"chatgpt-plus","label":"ChatGPT Plus","category":"chatgpt","vendor":"OpenAI","officialRefCny":145,"dedicatedLowestCny":90,"dedicatedMerchant":"小铭的AI铺 (riseming.me)","dedicatedForm":"独享成品","dedicatedRiskScore":74,"dedicatedUrl":"https://wzyp.cn/item/lrseft","sharedLowestCny":32,"sharedMerchant":"Sorryios 独角发卡 (sorryios.vip)","offerCount":25,"merchantCount":13,"history":[{"price_cny":98,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":98,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":98,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":90,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":90,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":90,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":90,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":90,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":90,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"chatgpt-pro-5x","label":"ChatGPT Pro 5x ($100)","category":"chatgpt","vendor":"OpenAI","officialRefCny":725,"dedicatedLowestCny":712.8,"dedicatedMerchant":"小铭的AI铺 (riseming.me)","dedicatedForm":"独享代充","dedicatedRiskScore":87,"dedicatedUrl":"https://wzyp.cn/item/a3726g","sharedLowestCny":null,"sharedMerchant":null,"offerCount":10,"merchantCount":9,"history":[{"price_cny":712.8,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":712.8,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":712.8,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":712.8,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"chatgpt-pro-20x","label":"ChatGPT Pro 20x ($200)","category":"chatgpt","vendor":"OpenAI","officialRefCny":1450,"dedicatedLowestCny":988,"dedicatedMerchant":"DGT Store (dgtsell.com)","dedicatedForm":"独享成品","dedicatedRiskScore":81,"dedicatedUrl":"https://dgtsell.com/products/gpt-pro-200","sharedLowestCny":null,"sharedMerchant":null,"offerCount":8,"merchantCount":7,"history":[{"price_cny":988,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":988,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":988,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":988,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":988,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":988,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":988,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":988,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":988,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"claude-pro","label":"Claude Pro","category":"claude","vendor":"Anthropic","officialRefCny":145,"dedicatedLowestCny":189,"dedicatedMerchant":"UpClaude 代充 (upclaude.com)","dedicatedForm":"独享代充","dedicatedRiskScore":85,"dedicatedUrl":"https://upclaude.com/purchase","sharedLowestCny":null,"sharedMerchant":null,"offerCount":2,"merchantCount":2,"history":[{"price_cny":189,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":189,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":189,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":189,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":189,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":189,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":189,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":189,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":189,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"claude-max-5x","label":"Claude Max 5x ($100)","category":"claude","vendor":"Anthropic","officialRefCny":725,"dedicatedLowestCny":370,"dedicatedMerchant":"AI成品号网 (aiacct.top)","dedicatedForm":"独享成品","dedicatedRiskScore":75,"dedicatedUrl":"https://aiacct.top/xccardshop/24.html","sharedLowestCny":null,"sharedMerchant":null,"offerCount":7,"merchantCount":5,"history":[{"price_cny":370,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":370,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":370,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":370,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":370,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":370,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":370,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":370,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":370,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"claude-max-20x","label":"Claude Max 20x ($200)","category":"claude","vendor":"Anthropic","officialRefCny":1450,"dedicatedLowestCny":2000,"dedicatedMerchant":"兔子发卡 (tuzifaka.net)","dedicatedForm":"独享代充","dedicatedRiskScore":88,"dedicatedUrl":"https://tuzifaka.net/buy/27","sharedLowestCny":null,"sharedMerchant":null,"offerCount":4,"merchantCount":4,"history":[{"price_cny":2000,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":2000,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":2000,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":2000,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":2000,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":2000,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":2000,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":2000,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":2000,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"gemini-pro","label":"Gemini Pro / Google One","category":"gemini","vendor":"Google","officialRefCny":145,"dedicatedLowestCny":52,"dedicatedMerchant":"小铭的AI铺 (riseming.me)","dedicatedForm":"独享成品","dedicatedRiskScore":63,"dedicatedUrl":"https://wzyp.cn/item/n0a3in","sharedLowestCny":null,"sharedMerchant":null,"offerCount":6,"merchantCount":5,"history":[{"price_cny":50.05,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":50.05,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":50.05,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":120,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":120,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":120,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":120,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":52,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":52,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"gemini-ultra","label":"Gemini Ultra ($100–$250)","category":"gemini","vendor":"Google","officialRefCny":1812,"dedicatedLowestCny":546,"dedicatedMerchant":"小铭的AI铺 (riseming.me)","dedicatedForm":"独享代充","dedicatedRiskScore":69,"dedicatedUrl":"https://catfk.com/item/ecqy7o","sharedLowestCny":315,"sharedMerchant":"小铭的AI铺 (riseming.me)","offerCount":7,"merchantCount":3,"history":[{"price_cny":509.44,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":509.44,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":509.44,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":546,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":546,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":546,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":546,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":546,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":546,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"cursor-pro","label":"Cursor Pro","category":"cursor","vendor":"Cursor","officialRefCny":145,"dedicatedLowestCny":187,"dedicatedMerchant":"AI成品号网 (aiacct.top)","dedicatedForm":"独享成品","dedicatedRiskScore":82,"dedicatedUrl":"https://aiacct.top/xccardshop/44.html","sharedLowestCny":null,"sharedMerchant":null,"offerCount":1,"merchantCount":1,"history":[{"price_cny":187,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":187,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":187,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":187,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":187,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":187,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":187,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":187,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":187,"recorded_at":"2026-12-06T11:46:08.727Z"}]},{"tierKey":"supergrok","label":"SuperGrok","category":"grok","vendor":"xAI","officialRefCny":217.5,"dedicatedLowestCny":70,"dedicatedMerchant":"瑶瑶 AI 商城 (yaoyao.chat)","dedicatedForm":"独享成品","dedicatedRiskScore":62,"dedicatedUrl":"https://kw.yaoyao.chat/item/10?utm_source=official","sharedLowestCny":null,"sharedMerchant":null,"offerCount":3,"merchantCount":3,"history":[{"price_cny":70,"recorded_at":"2026-12-04T17:27:14.029Z"},{"price_cny":70,"recorded_at":"2026-12-04T17:28:15.458Z"},{"price_cny":70,"recorded_at":"2026-12-04T18:57:30.154Z"},{"price_cny":70,"recorded_at":"2026-12-06T07:27:11.615Z"},{"price_cny":70,"recorded_at":"2026-12-06T08:31:29.064Z"},{"price_cny":70,"recorded_at":"2026-12-06T09:31:29.046Z"},{"price_cny":70,"recorded_at":"2026-12-06T10:31:29.048Z"},{"price_cny":70,"recorded_at":"2026-12-06T11:31:29.059Z"},{"price_cny":70,"recorded_at":"2026-12-06T11:46:08.727Z"}]}],"officialRegionComparison":[{"service":"ChatGPT Plus","vendor":"OpenAI","usOriginal":"$20.00/月","usCny":145,"lowRegions":[{"region":"菲律宾 (App Store/网页)","localPrice":"₱1,190/月","approxCny":148,"note":"主流正规代充渠道常用区，风控低"},{"region":"尼日利亚 (App Store)","localPrice":"₦9,900/月","approxCny":48,"note":"历史低价区，需当地礼品卡且价格易随汇率回调"},{"region":"土耳其 (App Store)","localPrice":"₺499.99/月","approxCny":102,"note":"App Store 多次调价后优惠幅度收窄"},{"region":"印度 (ChatGPT Go / Plus)","localPrice":"₹399 (Go) / ₹1,999 (Plus)","approxCny":34,"note":"印度/部分新兴区提供低价 ChatGPT Go 轻量档"}],"officialUrl":"https://chatgpt.com/pricing"},{"service":"Claude Pro / Max","vendor":"Anthropic","usOriginal":"$20 / $100 / $200","usCny":145,"lowRegions":[{"region":"美区 / 港区 App Store","localPrice":"$19.99 / HK$158","approxCny":145,"note":"Apple 内购走礼品卡相对抗风控，但需注意环境纯净度"},{"region":"土耳其 / 日区 App Store","localPrice":"按区微调","approxCny":135,"note":"Anthropic 对跨区与异常支付风控极严，低价区易触发封号"}],"officialUrl":"https://claude.ai/pricing"},{"service":"Google AI Pro (2TB)","vendor":"Google","usOriginal":"$19.99/月","usCny":145,"lowRegions":[{"region":"土耳其 Google Play","localPrice":"₺719.99/月","approxCny":145,"note":"需对应区支付资料，支持最多 5 人家庭组共享"},{"region":"高校学生认证优惠","localPrice":"限时减免/首年优惠","approxCny":0,"note":"符合条件的海外 edu 账号可申领官方教育活动"}],"officialUrl":"https://one.google.com/about/google-ai-plans/"},{"service":"Cursor Pro / Pro+ / Ultra","vendor":"Cursor","usOriginal":"$20 / $60 / $200","usCny":145,"lowRegions":[{"region":"全球统一定价（按美元计费）","localPrice":"$20/月起（年付8折）","approxCny":116,"note":"无低价区套利；官方年付约 $16/月，部分支持支付宝"}],"officialUrl":"https://www.cursor.com/pricing"},{"service":"SuperGrok","vendor":"xAI","usOriginal":"$30.00/月","usCny":217.5,"lowRegions":[{"region":"X Premium+ 捆绑/低价区 App Store","localPrice":"按区不同（约 $16–$30）","approxCny":120,"note":"不同地区 App Store / 网页端定价差异明显"}],"officialUrl":"https://grok.com"}],"changelog":[{"id":"drop-gemini-pro-2026-12-06","eventType":"price_drop","vendor":"Google","modelName":"Gemini Pro / Google One","summary":"Gemini Pro / Google One 独享最低价回落至 ¥52（上次 ¥120，渠道：小铭的AI铺 (riseming.me)）","sourceUrl":"#offers","publishedAt":"2026-12-06"},{"id":"drop-chatgpt-plus-2026-12-06","eventType":"price_drop","vendor":"OpenAI","modelName":"ChatGPT Plus","summary":"ChatGPT Plus 独享最低价回落至 ¥90（上次 ¥98，渠道：小铭的AI铺 (riseming.me)）","sourceUrl":"#offers","publishedAt":"2026-12-06"},{"id":"or-rel-qwen/qwen4-35b-a3b","eventType":"release","vendor":"qwen","modelName":"Qwen: Qwen4 35B A3B","summary":"OpenRouter 上线新模型（上下文 1049K · 折合输入 ¥0.44 / 输出 ¥2.61 / 1M）","sourceUrl":"https://openrouter.ai/qwen/qwen4-35b-a3b","publishedAt":"2026-12-04"},{"id":"mdev-alibaba-qwen4-35b-a3b","eventType":"release","vendor":"阿里云百炼 Qwen","modelName":"Qwen4 35B-A3B","summary":"官方发布 Qwen4 35B-A3B（上下文 1000K · 官价折合输入 ¥0.44 / 输出 ¥2.61 / 1M · 支持深度推理）","sourceUrl":"https://bailian.console.aliyun.com/","publishedAt":"2026-12-04"},{"id":"or-rel-z-ai/glm-5.4","eventType":"release","vendor":"z-ai","modelName":"Z.ai: GLM 5.4","summary":"OpenRouter 上线新模型（上下文 1049K · 折合输入 ¥10.15 / 输出 ¥31.9 / 1M）","sourceUrl":"https://openrouter.ai/z-ai/glm-5.4","publishedAt":"2026-12-02"},{"id":"mdev-openai-gpt-6.2-sol-healthcare","eventType":"release","vendor":"OpenAI","modelName":"GPT-6.2 Sol Healthcare","summary":"官方发布 GPT-6.2 Sol Healthcare（上下文 1050K · 官价折合输入 ¥14.5 / 输出 ¥72.5 / 1M · 支持深度推理）","sourceUrl":"https://platform.openai.com/docs/pricing","publishedAt":"2026-11-24"},{"id":"mdev-openai-gpt-6.2-astra-healthcare","eventType":"release","vendor":"OpenAI","modelName":"GPT-6.2 Astra Healthcare","summary":"官方发布 GPT-6.2 Astra Healthcare（上下文 1050K · 官价折合输入 ¥58 / 输出 ¥290 / 1M · 支持深度推理）","sourceUrl":"https://platform.openai.com/docs/pricing","publishedAt":"2026-11-24"},{"id":"mdev-openai-gpt-6.1-sol-healthcare","eventType":"release","vendor":"OpenAI","modelName":"GPT-6.1 Sol Healthcare","summary":"官方发布 GPT-6.1 Sol Healthcare（上下文 1050K · 官价折合输入 ¥14.5 / 输出 ¥72.5 / 1M · 支持深度推理）","sourceUrl":"https://platform.openai.com/docs/pricing","publishedAt":"2026-11-24"},{"id":"mdev-openai-gpt-6-astra-healthcare","eventType":"release","vendor":"OpenAI","modelName":"GPT-6 Astra Healthcare","summary":"官方发布 GPT-6 Astra Healthcare（上下文 1050K · 官价折合输入 ¥72.5 / 输出 ¥362.5 / 1M · 支持深度推理）","sourceUrl":"https://platform.openai.com/docs/pricing","publishedAt":"2026-11-24"},{"id":"mdev-zhipuai-glm-5.4","eventType":"release","vendor":"智谱 GLM","modelName":"GLM-5.4","summary":"官方发布 GLM-5.4（上下文 1000K · 官价折合输入 ¥8.66 / 输出 ¥30.33 / 1M · 支持深度推理）","sourceUrl":"https://open.bigmodel.cn/pricing","publishedAt":"2026-11-23"},{"id":"mdev-alibaba-glm-5.4","eventType":"release","vendor":"阿里云百炼 Qwen","modelName":"GLM-5.4","summary":"官方发布 GLM-5.4（上下文 1049K · 官价折合输入 ¥10.15 / 输出 ¥31.9 / 1M · 支持深度推理）","sourceUrl":"https://bailian.console.aliyun.com/","publishedAt":"2026-11-23"},{"id":"or-rel-google/gemini-4-neon:batch","eventType":"release","vendor":"google","modelName":"Google: Gemini 4 Neon (batch)","summary":"OpenRouter 上线新模型（上下文 1049K · 折合输入 ¥10.88 / 输出 ¥54.38 / 1M）","sourceUrl":"https://openrouter.ai/google/gemini-4-neon:batch","publishedAt":"2026-11-18"},{"id":"or-rel-google/gemini-4-neon","eventType":"release","vendor":"google","modelName":"Google: Gemini 4 Neon","summary":"OpenRouter 上线新模型（上下文 1049K · 折合输入 ¥21.75 / 输出 ¥108.75 / 1M）","sourceUrl":"https://openrouter.ai/google/gemini-4-neon","publishedAt":"2026-11-18"},{"id":"mdev-google-gemini-4-neon","eventType":"release","vendor":"Google Gemini","modelName":"Gemini 4 Neon","summary":"官方发布 Gemini 4 Neon（上下文 1049K · 官价折合输入 ¥21.75 / 输出 ¥108.75 / 1M · 支持深度推理）","sourceUrl":"https://ai.google.dev/pricing","publishedAt":"2026-11-18"}],"welfareSites":[{"id":"welfare-redapi","name":"Redapi","homeUrl":"https://redapi.vip","subtitle":"进 QQ 群发 /绑定 注册邮箱，领 50 站内刀订阅额度 + 0.5 站内刀通用余额 · 无需邀请码 · Anthropic + OpenAI 双协议","creditSummary":"注册送 50 站内额度 · QQ 群内可 /签到，奖励与条件以群内为准","tags":["新人 50 站内刀订阅","QQ 群绑定","无需邀请码","Claude Code"],"apiOnline":true,"latencyMs":583,"checkedAt":"2026-12-05T20:31:44.973Z"},{"id":"welfare-mirasim","name":"Mirasim","homeUrl":"https://mirasim.ai","subtitle":"邀请好友最高累计 300 额度（1 额度 = $1），按 GPT-6.2 限时 10 倍 token 约合 $3000 GPT 用量 · 新人从本页链接注册最多领 15 额度","creditSummary":"注册送 5 站内额度 · 邀请另送 10","tags":["邀请最高 300 额度","新人 15 额度","GPT-6.2 限时 10 倍 token","多智能体"],"apiOnline":true,"latencyMs":742,"checkedAt":"2026-12-05T20:31:45.131Z"},{"id":"welfare-omniai","name":"OmniAI","homeUrl":"https://sub.omniai.cc","subtitle":"GPT-6 系列 API 不限额度使用 · 免费公益站 · 通过 Telegram 机器人领取邀请码","creditSummary":"注册/签到体验额度（以站点实时公告为准）","tags":["GPT-6","免费使用","不限调用额度","邀请码注册"],"apiOnline":true,"latencyMs":1408,"checkedAt":"2026-12-05T20:31:45.826Z"},{"id":"welfare-happycode","name":"Happy Code","homeUrl":"https://happycodeai.com","subtitle":"注册可获得 $100 额度，加入 QQ 群领取新人体验包","creditSummary":"注册送 100 站内额度","tags":["免费额度","注册 $100","新人体验包"],"apiOnline":true,"latencyMs":1516,"checkedAt":"2026-12-05T20:31:45.982Z"},{"id":"welfare-primerelay","name":"Prime Relay","homeUrl":"https://www.primerelay.online","subtitle":"注册首日可获得 $20 额度，后续支持每日签到","creditSummary":"注册送 20 站内额度 · 支持每日签到","tags":["免费额度","注册 $20","每日签到","OpenAI 兼容"],"apiOnline":true,"latencyMs":1563,"checkedAt":"2026-12-05T20:31:45.955Z"},{"id":"welfare-docode","name":"DoCode","homeUrl":"https://docode.cc","subtitle":"New API 中转站 · 注册送 50 站内刀，注册时填邀请码 zMRe 再加 250，首日 300 刀，Claude 与 GPT 都在架上","creditSummary":"注册送 50 站内额度 · 邀请另送 250 · 免费抽奖+充值优惠券","tags":["New API","免费额度","Claude Code","Codex"],"apiOnline":true,"latencyMs":1712,"checkedAt":"2026-12-05T20:31:46.207Z"},{"id":"welfare-wanjiadenghuo","name":"万家灯火","homeUrl":"https://wjapi.vip","subtitle":"进群绑定 QQ 赠 50 站内刀 GPT 订阅（1 个月）+ ¥2 通用体验额度 · 充值 ¥10 后可每日签到","creditSummary":"注册送 50 站内额度 · 充值 ¥10 后可签到，每日随机领 ¥0.1～1 通用余额","tags":["免费额度","GPT 订阅","每日签到","Claude Code"],"apiOnline":true,"latencyMs":1802,"checkedAt":"2026-12-05T20:31:46.223Z"},{"id":"welfare-codex-relay","name":"Codex Relay","homeUrl":"https://codex-relay.codes","subtitle":"注册可获得 $10 API 额度","creditSummary":"注册送 10 站内额度","tags":["免费额度","注册 $10"],"apiOnline":true,"latencyMs":1906,"checkedAt":"2026-12-05T20:31:46.299Z"},{"id":"welfare-claudeagent","name":"Claude Agent","homeUrl":"https://claudeagent.com.cn","subtitle":"限时福利组可体验 DeepSeek、GLM 和 MiniMax。另有 Claude 官转（可用 Fable 5.2、Opus 5.5、Sonnet 5.5），有用户反馈回答质量好。","creditSummary":"注册/签到体验额度（以站点实时公告为准）","tags":["限时福利组","Claude 官转","Claude Code"],"apiOnline":true,"latencyMs":1995,"checkedAt":"2026-12-05T20:31:46.393Z"},{"id":"welfare-matrix","name":"Matrix","homeUrl":"https://matrix.mzsjai.com","subtitle":"统一 API 网关 + 开源应用商店 · 邀请注册送 600 积分，实名再送 2000","creditSummary":"邀请另送 600","tags":["积分制","免费额度","OpenAI 兼容","开源应用商店"],"apiOnline":true,"latencyMs":2321,"checkedAt":"2026-12-05T20:31:46.715Z"},{"id":"welfare-anyrouter","name":"AnyRouter","homeUrl":"https://anyrouter.top","subtitle":"New API 中转站 · 注册送 $75，本页邀请码再加 $50，Anthropic 与 OpenAI 两条原生路由都开着","creditSummary":"注册送 75 站内额度 · 邀请另送 50 · 25","tags":["New API","免费额度","签到","Claude Code"],"apiOnline":false,"latencyMs":149,"checkedAt":"2026-12-05T20:31:50.944Z"},{"id":"welfare-agentrouter","name":"AgentRouter","homeUrl":"https://agentrouter.org","subtitle":"AI Coding 公益站 · 注册即送额度，签到每日续命","creditSummary":"注册送 100 站内额度 · 邀请另送 50 · 25","tags":["公益站","免费额度","Claude Code","Codex"],"apiOnline":false,"latencyMs":256,"checkedAt":"2026-12-05T20:31:50.825Z"}]},"scheduler":{"intervalMinutes":60}};
+
+const FAMILY_LABELS = {
+  chat_flagship: '综合对话',
+  coding_agent: '写代码与 Agent',
+  reasoning: '深度推理',
+  fast_budget: '极速省钱',
+  image_gen: 'AI 画图',
+  video_gen: 'AI 视频',
+  other: '通用',
+};
+
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function tierBadgeClass(tier) {
+  if (tier === 'stable') return 'tier-stable';
+  if (tier === 'elevated') return 'tier-elevated';
+  return 'tier-caution';
+}
+
+function tierBadgeText(tier) {
+  if (tier === 'stable') return '较稳健';
+  if (tier === 'elevated') return '注意风控';
+  return '需核验';
+}
+
+/* 1. Animated Hero Canvas */
+(function initCanvas() {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const nodes = Array.from({ length: 24 }, (_, i) => ({
+    x: (i * 0.173 + 0.08) % 1,
+    y: (i * 0.271 + 0.12) % 1,
+    vx: (i % 2 === 0 ? 1 : -1) * (0.00014 + (i % 4) * 0.00003),
+    vy: (i % 3 === 0 ? 1 : -1) * (0.00011 + (i % 3) * 0.00003),
+    r: 1.2 + (i % 3) * 0.5,
+  }));
+  function resize() {
+    const r = canvas.parentElement.getBoundingClientRect();
+    w = r.width; h = r.height;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  function draw(now) {
+    const t = now * 0.0005;
+    ctx.clearRect(0, 0, w, h);
+    for (let l = 0; l < 3; l++) {
+      ctx.beginPath();
+      const base = h * (0.38 + l * 0.18);
+      for (let x = 0; x <= w; x += 18) {
+        const y = base + Math.sin(x * (0.0026 + l * 0.0006) + t + l * 1.4) * (16 + l * 7);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = l === 0 ? 'rgba(56, 189, 248, 0.2)' : 'rgba(148, 163, 184, 0.09)';
+      ctx.lineWidth = l === 0 ? 1.3 : 1;
+      ctx.stroke();
+    }
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      if (!reduced) { n.x = (n.x + n.vx + 1) % 1; n.y = (n.y + n.vy + 1) % 1; }
+      const px = n.x * w, py = n.y * h;
+      for (let j = i + 1; j < nodes.length; j++) {
+        const m = nodes[j];
+        const d = Math.hypot(px - m.x * w, py - m.y * h);
+        if (d < 130) {
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(m.x * w, m.y * h);
+          ctx.strokeStyle = 'rgba(147,197,253,' + ((1 - d / 130) * 0.12).toFixed(3) + ')';
+          ctx.lineWidth = 0.8; ctx.stroke();
+        }
+      }
+      ctx.beginPath(); ctx.arc(px, py, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(191, 219, 254, 0.42)'; ctx.fill();
+    }
+    if (!reduced) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* Sticky Nav Transition */
+const navEl = document.getElementById('site-nav');
+function syncNav() {
+  if (window.scrollY > 420) navEl.classList.add('scrolled');
+  else navEl.classList.remove('scrolled');
+}
+window.addEventListener('scroll', syncNav, { passive: true });
+syncNav();
+
+/* Global App State */
+const state = {
+  overview: INITIAL.overview || {},
+  activeScenarioId: (INITIAL.overview?.scenarioGuides || [])[0]?.id || 'chat-write',
+  // Offers filters
+  offerVendor: 'all',
+  selectedTierKey: 'all',
+  offerDelivery: 'all',
+  offerRiskTier: '',
+  offerMaxPrice: '',
+  offerSort: 'price',
+  offerQuery: '',
+  includeNoise: false,
+  // Relay filters
+  billMode: 'human', // 'human' | 'dev'
+  selectedRelayProvider: 'all',
+  relayVendor: 'all',
+  relayFamily: 'all',
+  relayMinStab: '',
+  relayKind: '',
+  relayQuery: '',
+};
+
+/* Render Interactive Hero Scenario Picker */
+function renderScenarios() {
+  const guides = state.overview.scenarioGuides || [];
+  if (!guides.length) return;
+  const active = guides.find((g) => g.id === state.activeScenarioId) || guides[0];
+
+  document.getElementById('scenario-pills').innerHTML = guides.map((g) => `
+    <button class="sc-pill ${g.id === active.id ? 'active' : ''}" type="button" data-sc="${esc(g.id)}">${esc(g.title)}</button>
+  `).join('');
+
+  document.querySelectorAll('.sc-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeScenarioId = btn.getAttribute('data-sc');
+      renderScenarios();
+    });
+  });
+
+  document.getElementById('scenario-card').innerHTML = `
+    <div>
+      <div class="sc-kicker">推荐主力模型</div>
+      <div class="sc-models">${esc(active.primaryModel)}</div>
+      <div class="sc-alt">省钱平替：${esc(active.budgetModel)}</div>
+    </div>
+    <div>
+      <div class="sc-advice">${esc(active.advice)}</div>
+      <div class="sc-buyhint">${esc(active.buyHint)}</div>
+    </div>
+    <div class="sc-actions">
+      <button class="btn-white-sm" id="sc-go-compare" type="button">直接去比全网低价 →</button>
+      <a class="btn-outline-sm" href="${esc(active.officialUrl)}" target="_blank" rel="noopener noreferrer">前往正版官网</a>
+    </div>
+  `;
+
+  document.getElementById('sc-go-compare').addEventListener('click', () => {
+    if (active.actionTab === 'offers') {
+      state.selectedTierKey = 'all';
+      state.offerVendor = active.actionCategory === 'claude' ? 'Anthropic' : 'all';
+      document.querySelectorAll('#vendor-tabs .pill-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-vendor') === state.offerVendor));
+      loadOffers();
+      document.getElementById('subscriptions').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      state.relayFamily = active.actionFamily || 'all';
+      document.querySelectorAll('#family-tabs .pill-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-family') === state.relayFamily));
+      loadRelayModels();
+      document.getElementById('relays').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+}
+
+/* Render Static-Hydrated Overview Sections */
+function renderOverview(ov) {
+  state.overview = ov;
+  renderScenarios();
+
+  // 1. 8-Dim SOTA Board (includes Claude Fable 5.2 & Gemini 4 Carbon / Neon / Hydrogen)
+  document.getElementById('sota-grid').innerHTML = (ov.sotaMatrix || []).map((c) => `
+    <article class="sota-card">
+      <div>
+        <div class="sota-top-row">
+          <span class="sota-dim">${esc(c.dimension)}</span>
+          <span class="sota-badge">${esc(c.badge || c.vendor)}</span>
+        </div>
+        <div class="sota-model">${esc(c.modelName)}</div>
+        <div class="sota-metric">${esc(c.metric)}</div>
+        <p class="sota-desc">${esc(c.summary)}</p>
+      </div>
+      <div>
+        <div class="sota-bill-box">
+          <div class="sota-bill-main">花费体感：${esc(c.humanBill)}</div>
+          <div class="sota-bill-sub">${esc(c.bestChannelText)}</div>
+        </div>
+        <div class="sota-links" style="margin-top:10px">
+          <button class="sota-jump" type="button" data-tab="${esc(c.targetTab)}" data-q="${esc(c.filterQuery)}">对比全网渠道 →</button>
+          <a class="sota-off-link" href="${esc(c.officialUrl)}" target="_blank" rel="noopener noreferrer">正版官网</a>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  document.querySelectorAll('.sota-jump').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-tab');
+      const q = btn.getAttribute('data-q') || '';
+      if (tab === 'offers') {
+        document.getElementById('offer-search').value = q;
+        state.offerQuery = q;
+        loadOffers();
+        document.getElementById('subscriptions').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        document.getElementById('relay-search').value = q;
+        state.relayQuery = q;
+        loadRelayModels();
+        document.getElementById('relays').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // 2. Official Subscriptions Quick Bar
+  document.getElementById('official-strip').innerHTML = (ov.officialQuickLinks || []).map((o) => `
+    <a class="off-card" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">
+      <div>
+        <div class="off-vendor">${esc(o.vendor)} 官方正版</div>
+        <div class="off-name">${esc(o.name)}</div>
+        <div class="off-price">${esc(o.priceText)}</div>
+      </div>
+      <div class="off-tip">${esc(o.tip)}</div>
+      <div class="off-cta">直达官网订阅 →</div>
+    </a>
+  `).join('');
+
+  // 3. Clean 3-Tier Spotlights
+  document.getElementById('spotlight-grid').innerHTML = (ov.spotlights || []).map((sp) => {
+    const sel = state.selectedTierKey === sp.tierKey ? 'selected' : '';
+    const dedPrice = sp.dedicatedLowestCny !== null ? `¥${sp.dedicatedLowestCny}` : '暂无现货';
+    const dedMeta = sp.dedicatedMerchant ? `${sp.dedicatedForm} · ${sp.dedicatedMerchant}` : '暂无独享现货';
+    const sharedLine = sp.sharedLowestCny !== null ? `合租拼车参考：¥${sp.sharedLowestCny} 起` : '仅独享档位，无拼车混排';
+    return `
+      <article class="spot-card ${sel}" data-tier="${esc(sp.tierKey)}">
+        <div class="spot-title">${esc(sp.label)}</div>
+        <div class="spot-price-row">
+          <span class="spot-price">${dedPrice}</span>
+          <span class="spot-ref">官价约 ¥${sp.officialRefCny}</span>
+        </div>
+        <div class="spot-sub" title="${esc(dedMeta)}">${esc(dedMeta)}</div>
+        <div class="spot-shared">${sharedLine}</div>
+      </article>
+    `;
+  }).join('');
+
+  document.querySelectorAll('.spot-card').forEach((el) => {
+    el.addEventListener('click', () => {
+      const tk = el.getAttribute('data-tier');
+      state.selectedTierKey = state.selectedTierKey === tk ? 'all' : tk;
+      document.querySelectorAll('.spot-card').forEach((c) => c.classList.toggle('selected', c.getAttribute('data-tier') === state.selectedTierKey));
+      loadOffers();
+    });
+  });
+
+  // 4. Region comparison
+  document.getElementById('region-table-wrap').innerHTML = (ov.officialRegionComparison || []).map((r) => `
+    <div style="padding:9px 0;border-bottom:1px solid var(--line);font-size:13px">
+      <strong>${esc(r.service)}</strong>（美区正价 ${esc(r.usOriginal)} ≈ ¥${r.usCny}）：
+      ${(r.lowRegions || []).map((lr) => `<span class="tag-pill" style="margin:2px 4px">${esc(lr.region)} 约 ¥${lr.approxCny}</span>`).join('')}
+    </div>
+  `).join('');
+
+  // 5. MIT Welfare free-credit stations
+  const welfareList = ov.welfareSites || [];
+  document.getElementById('welfare-grid').innerHTML = welfareList.length
+    ? welfareList.map((w) => `
+        <article class="welfare-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <strong style="font-size:13.5px">${esc(w.name)}</strong>
+            <span class="score-badge ${w.apiOnline ? 'tier-stable' : 'tier-caution'}">${w.apiOnline ? '近期在线' : '状态波动'}</span>
+          </div>
+          <div style="font-size:12px;color:var(--teal);font-weight:600;margin-bottom:5px">${esc(w.creditSummary)}</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">${esc(w.subtitle || '社区公益体验站')}</div>
+          <a href="${esc(w.homeUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:600">前往体验 →</a>
+        </article>
+      `).join('')
+    : '<div style="font-size:12.5px;color:var(--muted);margin-top:10px">暂无在线福利体验站数据。</div>';
+
+  // 6. Changelog
+  document.getElementById('changelog-list').innerHTML = (ov.changelog || []).slice(0, 10).map((ev) => `
+    <article class="cl-item">
+      <div class="cl-top">
+        <span class="cl-badge ${ev.eventType === 'price_drop' ? 'drop' : ''}">${ev.eventType === 'price_drop' ? '价格下调' : '新模型上线'} · ${esc(ev.vendor)}</span>
+        <span class="cl-date">${esc(ev.publishedAt)}</span>
+      </div>
+      <div class="cl-model">${esc(ev.modelName)}</div>
+      <p class="cl-sum">${esc(ev.summary)}</p>
+    </article>
+  `).join('');
+}
+
+function renderProbeBars(points) {
+  if (!points || !points.length) return '';
+  return '<div class="probe-bars" title="近期在线监测">' + points.slice(-10).map((p) => {
+    const h = p.ok ? Math.max(6, Math.min(14, 14 - Math.floor((p.latencyMs || 500) / 900))) : 12;
+    return `<span class="probe-bar ${p.ok ? '' : 'err'}" style="height:${h}px"></span>`;
+  }).join('') + '</div>';
+}
+
+async function loadMerchants() {
+  const [relayRes, cardRes] = await Promise.all([
+    fetch('/api/merchants?kind=relay').then((r) => r.json()),
+    fetch('/api/merchants?kind=cardshop').then((r) => r.json()),
+  ]);
+
+  document.getElementById('relay-merchant-grid').innerHTML = (relayRes.merchants || []).map((m) => {
+    const sel = state.selectedRelayProvider === m.id ? 'selected' : '';
+    const statusTxt = m.lastStatus === 'ok' ? '正常在线' : '通道波动';
+    return `
+      <article class="merchant-card ${sel}" data-provider="${esc(m.id)}">
+        <div class="mc-top">
+          <div>
+            <div class="mc-name">${esc(m.name)}</div>
+            <div class="mc-meta">${statusTxt} · ${esc((m.paymentMethods || []).join(' / '))}</div>
+          </div>
+          <span class="score-badge ${tierBadgeClass(m.stabilityTier)}">${m.stabilityScore}分</span>
+        </div>
+        <div class="mc-bottom">
+          <span>${m.activeItemCount} 个可用模型</span>
+          ${renderProbeBars(m.probePoints)}
+          <a href="${esc(m.homepage)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">官网 →</a>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  document.querySelectorAll('#relay-merchant-grid .merchant-card').forEach((el) => {
+    el.addEventListener('click', () => {
+      const pid = el.getAttribute('data-provider');
+      state.selectedRelayProvider = state.selectedRelayProvider === pid ? 'all' : pid;
+      document.querySelectorAll('#relay-merchant-grid .merchant-card').forEach((c) => c.classList.toggle('selected', c.getAttribute('data-provider') === state.selectedRelayProvider));
+      loadRelayModels();
+    });
+  });
+
+  document.getElementById('cardshop-merchant-grid').innerHTML = (cardRes.merchants || []).map((m) => `
+    <article class="merchant-card" onclick="window.open('${esc(m.homepage)}','_blank','noopener')">
+      <div class="mc-top">
+        <div>
+          <div class="mc-name">${esc(m.name)}</div>
+          <div class="mc-meta">${m.activeItemCount} 条清洗后在售 · ${esc((m.paymentMethods || []).join(' / '))}</div>
+        </div>
+        <span class="score-badge ${tierBadgeClass(m.stabilityTier)}">${m.stabilityScore}分</span>
+      </div>
+      <div class="mc-bottom">
+        <span>${m.uptime7d !== null ? '近期在线 ' + m.uptime7d + '%' : '监测中'}</span>
+        ${renderProbeBars(m.probePoints)}
+      </div>
+    </article>
+  `).join('');
+}
+
+async function loadOffers() {
+  const qs = new URLSearchParams({
+    vendor: state.offerVendor,
+    tier_key: state.selectedTierKey,
+    delivery_tier: state.offerDelivery,
+    risk_tier: state.offerRiskTier,
+    max_price: state.offerMaxPrice,
+    sort: state.offerSort,
+    q: state.offerQuery,
+    include_noise: state.includeNoise ? '1' : '0',
+    in_stock: '1',
+  });
+  const data = await fetch('/api/offers?' + qs.toString()).then((r) => r.json());
+  const tbody = document.getElementById('offers-tbody');
+  if (!data.offers || !data.offers.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:32px">当前筛选条件下暂无在售商品，可放宽价格上限或切换买法。</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.offers.slice(0, 100).map((o) => {
+    const dCls =
+      o.deliveryTier === 'official_direct'
+        ? 'tag-official'
+        : o.deliveryTier === 'dedicated_topup'
+          ? 'tag-topup'
+          : o.deliveryTier === 'shared_pool'
+            ? 'tag-shared'
+            : !o.isCleanComparable
+              ? 'tag-noise'
+              : '';
+    const devStr =
+      o.priceDeviationPct !== null
+        ? `<div class="dev-note ${o.priceDeviationPct <= -45 && o.deliveryTier !== 'shared_pool' ? 'dev-warn' : ''}">比官价 ${o.priceDeviationPct > 0 ? '+' : ''}${o.priceDeviationPct}%</div>`
+        : '';
+    const reason = (o.riskReasons || [])[0] || o.warranty || '';
+    return `
+      <tr>
+        <td>
+          <div style="font-weight:650;color:var(--ink)">${esc(o.product)}</div>
+          <div style="font-size:11.5px;color:var(--muted);max-width:300px">${esc(o.title)}</div>
+        </td>
+        <td>
+          <span class="tag-pill ${dCls}">${esc(o.deliveryLabel)}</span>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">${esc(o.billingCycle)}${o.region ? ' · ' + esc(o.region) : ''}</div>
+        </td>
+        <td>
+          <div class="price-strong">¥${o.priceCny}</div>
+          ${devStr}
+        </td>
+        <td>
+          <span class="score-badge ${tierBadgeClass(o.riskTier)}">${o.riskScore}分 · ${tierBadgeText(o.riskTier)}</span>
+          <div style="font-size:11.5px;color:var(--muted);max-width:230px;margin-top:4px">${esc(reason)}</div>
+        </td>
+        <td>
+          <div style="font-weight:600;font-size:12.5px">${esc(o.merchantName)}</div>
+          <div style="font-size:11.5px;color:var(--muted)">${esc(o.payment)}</div>
+        </td>
+        <td>
+          <div style="font-size:12px;color:var(--teal);font-weight:600">${esc(o.stockText || '有货')}</div>
+          ${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:650">去原站查看 →</a>` : ''}
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function loadRelayModels() {
+  const qs = new URLSearchParams({
+    family: state.relayFamily,
+    provider: state.selectedRelayProvider,
+    vendor: state.relayVendor,
+    min_stability: state.relayMinStab,
+    provider_kind: state.relayKind,
+    q: state.relayQuery,
+  });
+  const data = await fetch('/api/relays/models?' + qs.toString()).then((r) => r.json());
+  const isHuman = state.billMode === 'human';
+  document.getElementById('th-bill-main').textContent = isHuman ? '普通人日常花费参考' : '综合单价 / 按次价 (CNY)';
+  document.getElementById('th-bill-sub').textContent = isHuman ? '长文档 / 计费说明' : '输入 / 输出 (CNY / 1M)';
+
+  const tbody = document.getElementById('relay-tbody');
+  if (!data.models || !data.models.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:32px">当前筛选条件下暂无匹配模型，可点「重置筛选」查看全部。</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.models.slice(0, 100).map((m) => {
+    const isReq = m.perRequestCny !== null && m.blendedCnyPer1M === null;
+    const devMain = isReq ? `¥${m.perRequestCny} / ${esc(m.unit)}` : `¥${m.blendedCnyPer1M} / 1M`;
+    const devSub = isReq ? `按${esc(m.unit)}计费` : `输入 ¥${m.inputCnyPer1M} / 输出 ¥${m.outputCnyPer1M}`;
+    const mainCell = isHuman ? `<div style="font-weight:700;color:var(--ink)">${esc(m.humanBillShort)}</div>` : `<span class="price-strong">${devMain}</span>`;
+    const subCell = isHuman
+      ? `<div style="font-size:12px;color:var(--muted)">${esc(m.humanBillDetail || m.note)}</div>`
+      : `<div class="mono" style="font-size:12px;color:var(--ink-soft)">${devSub}</div>`;
+    const ctxLabel = m.contextWindow
+      ? (m.contextWindow >= 1000000 ? '约 100 万字+' : `约 ${Math.round(m.contextWindow / 1000)}K`)
+      : '标准长度';
+
+    return `
+      <tr>
+        <td>
+          <div style="font-weight:650;color:var(--ink)">${esc(m.model)}</div>
+          <span class="tag-pill" style="margin-top:4px">${esc(FAMILY_LABELS[m.modelFamily] || m.modelFamily)}</span>
+        </td>
+        <td>
+          <div style="font-weight:600">${esc(m.providerName)}</div>
+          <span class="score-badge ${tierBadgeClass(m.providerStabilityTier)}" style="margin-top:4px;font-size:11px">${m.providerKind === 'official' ? '官方直连' : m.providerStability + '分 · ' + tierBadgeText(m.providerStabilityTier)}</span>
+        </td>
+        <td>${mainCell}</td>
+        <td>${subCell}</td>
+        <td style="font-size:12px;color:var(--muted)">${ctxLabel}</td>
+        <td>${m.homepage ? `<a href="${esc(m.homepage)}" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;font-weight:650">去官网 →</a>` : '-'}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function loadSubmissions() {
+  const data = await fetch('/api/submissions').then((r) => r.json());
+  const box = document.getElementById('submissions-queue');
+  if (!data.submissions || !data.submissions.length) {
+    box.innerHTML = '<div style="font-size:12px;color:var(--muted)">暂无待审核申请，提交右侧表单后可在此查看实时受理进度。</div>';
+    return;
+  }
+  box.innerHTML = data.submissions.slice(0, 6).map((s) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px">
+      <div><strong>#${s.id} ${esc(s.name)}</strong> <span class="tag-pill" style="margin-left:4px">${s.kind === 'relay' ? '中转站' : '号商'}</span></div>
+      <span class="score-badge ${s.status === 'approved' ? 'tier-stable' : 'tier-caution'}">${s.status === 'approved' ? '已收录' : '审核中'}</span>
+    </div>
+  `).join('');
+}
+
+/* Filter Wiring */
+document.getElementById('vendor-tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pill-btn'); if (!btn) return;
+  document.querySelectorAll('#vendor-tabs .pill-btn').forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.offerVendor = btn.getAttribute('data-vendor');
+  state.selectedTierKey = 'all';
+  document.querySelectorAll('.spot-card').forEach((c) => c.classList.remove('selected'));
+  loadOffers();
+});
+document.getElementById('delivery-filter').addEventListener('change', (e) => { state.offerDelivery = e.target.value; loadOffers(); });
+document.getElementById('risk-filter').addEventListener('change', (e) => { state.offerRiskTier = e.target.value; loadOffers(); });
+document.getElementById('budget-filter').addEventListener('change', (e) => { state.offerMaxPrice = e.target.value; loadOffers(); });
+document.getElementById('offer-sort').addEventListener('change', (e) => { state.offerSort = e.target.value; loadOffers(); });
+document.getElementById('offer-search').addEventListener('input', (e) => { state.offerQuery = e.target.value; loadOffers(); });
+document.getElementById('show-noise').addEventListener('change', (e) => { state.includeNoise = e.target.checked; loadOffers(); });
+
+document.getElementById('bill-mode-switch').addEventListener('click', (e) => {
+  const btn = e.target.closest('.mode-btn'); if (!btn) return;
+  document.querySelectorAll('#bill-mode-switch .mode-btn').forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.billMode = btn.getAttribute('data-mode');
+  loadRelayModels();
+});
+document.getElementById('relay-vendor-tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pill-btn'); if (!btn) return;
+  document.querySelectorAll('#relay-vendor-tabs .pill-btn').forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.relayVendor = btn.getAttribute('data-rv');
+  loadRelayModels();
+});
+document.getElementById('family-tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.pill-btn'); if (!btn) return;
+  document.querySelectorAll('#family-tabs .pill-btn').forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.relayFamily = btn.getAttribute('data-family');
+  loadRelayModels();
+});
+document.getElementById('relay-stab-filter').addEventListener('change', (e) => { state.relayMinStab = e.target.value; loadRelayModels(); });
+document.getElementById('relay-kind-filter').addEventListener('change', (e) => { state.relayKind = e.target.value; loadRelayModels(); });
+document.getElementById('relay-search').addEventListener('input', (e) => { state.relayQuery = e.target.value; loadRelayModels(); });
+document.getElementById('relay-reset-btn').addEventListener('click', () => {
+  state.selectedRelayProvider = 'all'; state.relayVendor = 'all'; state.relayFamily = 'all';
+  state.relayMinStab = ''; state.relayKind = ''; state.relayQuery = '';
+  document.getElementById('relay-search').value = '';
+  document.getElementById('relay-stab-filter').value = '';
+  document.getElementById('relay-kind-filter').value = '';
+  document.querySelectorAll('#relay-merchant-grid .merchant-card').forEach((c) => c.classList.remove('selected'));
+  document.querySelectorAll('#relay-vendor-tabs .pill-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-rv') === 'all'));
+  document.querySelectorAll('#family-tabs .pill-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-family') === 'all'));
+  loadRelayModels();
+});
+
+document.getElementById('btn-sync-now').addEventListener('click', async () => {
+  const btn = document.getElementById('btn-sync-now');
+  btn.disabled = true; btn.textContent = '正在刷新全网最新报价...';
+  try {
+    await fetch('/api/sync', { method: 'POST' });
+    const ov = await fetch('/api/overview').then((r) => r.json());
+    renderOverview(ov);
+    await Promise.all([loadMerchants(), loadOffers(), loadRelayModels()]);
+  } finally {
+    btn.disabled = false; btn.textContent = '刷新全网最新报价';
+  }
+});
+
+document.getElementById('submission-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('btn-submit-form');
+  const fb = document.getElementById('form-feedback');
+  btn.disabled = true; fb.className = 'form-feedback';
+  try {
+    const res = await fetch('/api/submissions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kind: document.getElementById('sub-kind').value,
+        name: document.getElementById('sub-name').value,
+        homepage: document.getElementById('sub-homepage').value,
+        pricingEndpoint: document.getElementById('sub-endpoint').value,
+        paymentMethods: document.getElementById('sub-payment').value,
+        warrantyPolicy: document.getElementById('sub-warranty').value,
+        contact: document.getElementById('sub-contact').value,
+        notes: document.getElementById('sub-notes').value,
+      }),
+    });
+    const out = await res.json();
+    if (!res.ok || !out.ok) {
+      fb.className = 'form-feedback err';
+      fb.textContent = out.error || '提交失败，请检查填写内容。';
+    } else {
+      fb.className = 'form-feedback ok';
+      fb.textContent = `已受理申请 #${out.id}！${out.message}`;
+      e.target.reset();
+      loadSubmissions();
+    }
+  } catch (err) {
+    fb.className = 'form-feedback err';
+    fb.textContent = '提交出错：' + (err.message || err);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* Initial Hydrate */
+renderOverview(state.overview);
+Promise.all([loadMerchants(), loadOffers(), loadRelayModels(), loadSubmissions()]);
+</script>
+</body>
+</html>

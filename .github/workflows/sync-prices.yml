@@ -1,0 +1,29 @@
+name: Sync AI Price Radar
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run live collectors & rebuild static radar
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: node bin/sync-prices.mjs
+      - name: Commit refreshed snapshot & web page
+        run: |
+          git config user.name "ai-price-radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/snapshot.json web/index.html
+          git diff --cached --quiet || git commit -m "chore: refresh live AI prices ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git push

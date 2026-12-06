@@ -1,0 +1,25 @@
+{
+  "name": "ai-price-radar",
+  "version": "0.1.0",
+  "description": "Real-time AI subscription account, card-shop, Telegram/X deal & API relay price comparison radar with pluggable collectors and objective cost calculator.",
+  "type": "module",
+  "scripts": {
+    "sync": "node ./bin/sync-prices.mjs",
+    "build:web": "node ./bin/build-web.mjs",
+    "serve": "node ./bin/serve.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "ai-pricing",
+    "priceai",
+    "llm-pricing",
+    "api-relay",
+    "telegram",
+    "x",
+    "subscription-comparison"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

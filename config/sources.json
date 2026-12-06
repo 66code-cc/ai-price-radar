@@ -1,0 +1,621 @@
+{
+  "usdToCny": 7.25,
+  "relayApis": [
+    {
+      "id": "66code",
+      "name": "66code",
+      "type": "66code",
+      "enabled": true,
+      "homepage": "https://66code.cc",
+      "pricingUrl": "https://api.66code.cc/api/v1/pricing/models",
+      "healthUrl": "https://api.66code.cc/api/v1/model-plaza/channel-status",
+      "paymentMethods": ["支付宝", "USDT"],
+      "regionNote": "按上游支持地区提供服务（不含中国大陆）",
+      "extraFixedOffers": []
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "type": "openrouter",
+      "enabled": true,
+      "homepage": "https://openrouter.ai",
+      "pricingUrl": "https://openrouter.ai/api/v1/models",
+      "paymentMethods": ["海外信用卡", "Crypto"],
+      "regionNote": "全球可用（需海外支付方式）"
+    },
+    {
+      "id": "apiyi",
+      "name": "APIYI (API易)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.apiyi.com",
+      "pricingUrl": "https://api.apiyi.com/api/pricing",
+      "statusUrl": "https://api.apiyi.com/api/status",
+      "maxModels": 36,
+      "paymentMethods": ["支付宝", "微信", "对公"],
+      "regionNote": "公开 New-API 价目接口实时同步"
+    },
+    {
+      "id": "aicore-xty",
+      "name": "AiCore API (XTY)",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.xty.app",
+      "pricingUrl": "https://api.xty.app/api/pricing",
+      "statusUrl": "https://api.xty.app/api/status",
+      "maxModels": 40,
+      "paymentMethods": ["支付宝", "USDT"],
+      "regionNote": "公开 New-API 价目接口实时同步"
+    },
+    {
+      "id": "shengsuanyun",
+      "name": "胜算云 Router",
+      "type": "shengsuanyun",
+      "enabled": true,
+      "homepage": "https://router.shengsuanyun.com",
+      "pricingUrl": "https://router.shengsuanyun.com/api/v1/models",
+      "maxModels": 48,
+      "paymentMethods": ["支付宝", "微信", "对公"],
+      "regionNote": "人民币直结聚合路由，支持 Prompt 缓存计费"
+    },
+    {
+      "id": "deerapi",
+      "name": "DeerAPI",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api.deerapi.com",
+      "pricingUrl": "https://api.deerapi.com/api/pricing",
+      "statusUrl": "https://api.deerapi.com/api/status",
+      "maxModels": 40,
+      "paymentMethods": ["支付宝", "微信"],
+      "regionNote": "公开 New-API 价目接口实时同步"
+    },
+    {
+      "id": "aigcbest",
+      "name": "AIGCBest 聚合",
+      "type": "new-api",
+      "enabled": true,
+      "homepage": "https://api2.aigcbest.top",
+      "pricingUrl": "https://api2.aigcbest.top/api/pricing",
+      "statusUrl": "https://api2.aigcbest.top/api/status",
+      "maxModels": 42,
+      "paymentMethods": ["支付宝", "微信"],
+      "regionNote": "1000+ 全模型池公开 New-API 价目实时同步"
+    },
+    {
+      "id": "ppinfra",
+      "name": "派欧算力云 PPIO",
+      "type": "ppinfra",
+      "enabled": true,
+      "homepage": "https://ppinfra.com",
+      "pricingUrl": "https://api.ppinfra.com/v3/openai/models",
+      "maxModels": 40,
+      "paymentMethods": ["支付宝", "微信", "对公"],
+      "regionNote": "国产算力云开源模型推理服务（CNY 直结）"
+    },
+    {
+      "id": "models-dev",
+      "name": "models.dev 官方基准库",
+      "type": "models-dev",
+      "enabled": true,
+      "homepage": "https://models.dev",
+      "pricingUrl": "https://models.dev/api.json",
+      "paymentMethods": ["官方直连"],
+      "regionNote": "聚合 OpenAI / Anthropic / Google / DeepSeek / xAI / Qwen / GLM / Kimi 官方公开价目与发布时间线"
+    }
+  ],
+  "officialSubscriptions": [
+    {
+      "id": "official-chatgpt-plus",
+      "product": "ChatGPT Plus",
+      "category": "chatgpt",
+      "vendor": "OpenAI",
+      "sourceType": "official",
+      "sourceName": "OpenAI 官网（美区）",
+      "form": "官方独享订阅",
+      "priceCny": 145,
+      "originalPrice": "$20/月",
+      "billingCycle": "月付",
+      "region": "美区",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "外币卡 / Apple Pay",
+      "url": "https://chatgpt.com/pricing",
+      "notes": "官方正价基准，需海外支付方式"
+    },
+    {
+      "id": "official-chatgpt-pro-5x",
+      "product": "ChatGPT Pro 5x ($100)",
+      "category": "chatgpt",
+      "vendor": "OpenAI",
+      "sourceType": "official",
+      "sourceName": "OpenAI 官网（美区）",
+      "form": "官方独享订阅",
+      "priceCny": 725,
+      "originalPrice": "$100/月",
+      "billingCycle": "月付",
+      "region": "美区",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "外币卡",
+      "url": "https://chatgpt.com/pricing",
+      "notes": "高阶 5x Codex / 旗舰推理档官方正价基准"
+    },
+    {
+      "id": "official-chatgpt-pro-20x",
+      "product": "ChatGPT Pro 20x ($200)",
+      "category": "chatgpt",
+      "vendor": "OpenAI",
+      "sourceType": "official",
+      "sourceName": "OpenAI 官网（美区）",
+      "form": "官方独享订阅",
+      "priceCny": 1450,
+      "originalPrice": "$200/月",
+      "billingCycle": "月付",
+      "region": "美区",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "外币卡",
+      "url": "https://chatgpt.com/pricing",
+      "notes": "官方 20x 顶配订阅正价基准"
+    },
+    {
+      "id": "official-claude-pro",
+      "product": "Claude Pro",
+      "category": "claude",
+      "vendor": "Anthropic",
+      "sourceType": "official",
+      "sourceName": "Anthropic 官网（美区）",
+      "form": "官方独享订阅",
+      "priceCny": 145,
+      "originalPrice": "$20/月",
+      "billingCycle": "月付",
+      "region": "美区",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "外币卡 / Apple Pay",
+      "url": "https://claude.ai/pricing",
+      "notes": "含网页端与轻量 Claude Code 额度"
+    },
+    {
+      "id": "official-claude-max-5x",
+      "product": "Claude Max 5x ($100)",
+      "category": "claude",
+      "vendor": "Anthropic",
+      "sourceType": "official",
+      "sourceName": "Anthropic 官网（美区）",
+      "form": "官方独享订阅",
+      "priceCny": 725,
+      "originalPrice": "$100/月",
+      "billingCycle": "月付",
+      "region": "美区",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "外币卡",
+      "url": "https://claude.ai/pricing",
+      "notes": "重度 Claude Code 日常写代码首选对比基线"
+    },
+    {
+      "id": "official-claude-max-20x",
+      "product": "Claude Max 20x ($200)",
+      "category": "claude",
+      "vendor": "Anthropic",
+      "sourceType": "official",
+      "sourceName": "Anthropic 官网（美区）",
+      "form": "官方独享订阅",
+      "priceCny": 1450,
+      "originalPrice": "$200/月",
+      "billingCycle": "月付",
+      "region": "美区",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "外币卡",
+      "url": "https://claude.ai/pricing",
+      "notes": "Anthropic 官方最高个人档位基准"
+    },
+    {
+      "id": "official-gemini-ai-pro",
+      "product": "Gemini Pro / Google One",
+      "category": "gemini",
+      "vendor": "Google",
+      "sourceType": "official",
+      "sourceName": "Google One（美区）",
+      "form": "官方独享订阅",
+      "priceCny": 145,
+      "originalPrice": "$19.99/月",
+      "billingCycle": "月付",
+      "region": "美区",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "Google Play / 外币卡",
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "notes": "含 2TB 云盘与 Gemini 高阶额度"
+    },
+    {
+      "id": "official-gemini-ultra-20x",
+      "product": "Gemini Ultra 20x ($250)",
+      "category": "gemini",
+      "vendor": "Google",
+      "sourceType": "official",
+      "sourceName": "Google One（美区）",
+      "form": "官方独享订阅",
+      "priceCny": 1812,
+      "originalPrice": "$249.99/月",
+      "billingCycle": "月付",
+      "region": "美区",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "Google Play / 外币卡",
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "notes": "Google AI Ultra 顶配基准（含高额 Flow/Veo 积分）"
+    },
+    {
+      "id": "official-cursor-pro",
+      "product": "Cursor Pro",
+      "category": "cursor",
+      "vendor": "Cursor",
+      "sourceType": "official",
+      "sourceName": "Cursor 官网",
+      "form": "官方独享订阅",
+      "priceCny": 145,
+      "originalPrice": "$20/月",
+      "billingCycle": "月付",
+      "region": "美区",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "外币卡 / 支付宝(部分支持)",
+      "url": "https://www.cursor.com/pricing",
+      "notes": "含 $20 额度池，超额后按量计费"
+    },
+    {
+      "id": "official-supergrok",
+      "product": "SuperGrok",
+      "category": "grok",
+      "vendor": "xAI",
+      "sourceType": "official",
+      "sourceName": "xAI / Grok 官网",
+      "form": "官方独享订阅",
+      "priceCny": 217.5,
+      "originalPrice": "$30/月",
+      "billingCycle": "月付",
+      "region": "美区",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "外币卡 / Apple Pay",
+      "url": "https://grok.com",
+      "notes": "xAI SuperGrok 官方直购正价基准"
+    },
+    {
+      "id": "official-midjourney-basic",
+      "product": "Midjourney",
+      "category": "creative",
+      "vendor": "Midjourney",
+      "sourceType": "official",
+      "sourceName": "Midjourney 官网",
+      "form": "官方独享订阅",
+      "priceCny": 72.5,
+      "originalPrice": "$10/月",
+      "billingCycle": "月付",
+      "region": "美区",
+      "warranty": "官方账单保障",
+      "riskLevel": "low",
+      "payment": "外币卡",
+      "url": "https://www.midjourney.com",
+      "notes": "Basic 档每月约 200 张 Fast 图，用于生图方案横向对比"
+    }
+  ],
+  "officialRegionComparison": [
+    {
+      "service": "ChatGPT Plus",
+      "vendor": "OpenAI",
+      "usOriginal": "$20.00/月",
+      "usCny": 145,
+      "lowRegions": [
+        { "region": "菲律宾 (App Store/网页)", "localPrice": "₱1,190/月", "approxCny": 148, "note": "主流正规代充渠道常用区，风控低" },
+        { "region": "尼日利亚 (App Store)", "localPrice": "₦9,900/月", "approxCny": 48, "note": "历史低价区，需当地礼品卡且价格易随汇率回调" },
+        { "region": "土耳其 (App Store)", "localPrice": "₺499.99/月", "approxCny": 102, "note": "App Store 多次调价后优惠幅度收窄" },
+        { "region": "印度 (ChatGPT Go / Plus)", "localPrice": "₹399 (Go) / ₹1,999 (Plus)", "approxCny": 34, "note": "印度/部分新兴区提供低价 ChatGPT Go 轻量档" }
+      ],
+      "officialUrl": "https://chatgpt.com/pricing"
+    },
+    {
+      "service": "Claude Pro / Max",
+      "vendor": "Anthropic",
+      "usOriginal": "$20 / $100 / $200",
+      "usCny": 145,
+      "lowRegions": [
+        { "region": "美区 / 港区 App Store", "localPrice": "$19.99 / HK$158", "approxCny": 145, "note": "Apple 内购走礼品卡相对抗风控，但需注意环境纯净度" },
+        { "region": "土耳其 / 日区 App Store", "localPrice": "按区微调", "approxCny": 135, "note": "Anthropic 对跨区与异常支付风控极严，低价区易触发封号" }
+      ],
+      "officialUrl": "https://claude.ai/pricing"
+    },
+    {
+      "service": "Google AI Pro (2TB)",
+      "vendor": "Google",
+      "usOriginal": "$19.99/月",
+      "usCny": 145,
+      "lowRegions": [
+        { "region": "土耳其 Google Play", "localPrice": "₺719.99/月", "approxCny": 145, "note": "需对应区支付资料，支持最多 5 人家庭组共享" },
+        { "region": "高校学生认证优惠", "localPrice": "限时减免/首年优惠", "approxCny": 0, "note": "符合条件的海外 edu 账号可申领官方教育活动" }
+      ],
+      "officialUrl": "https://one.google.com/about/google-ai-plans/"
+    },
+    {
+      "service": "Cursor Pro / Pro+ / Ultra",
+      "vendor": "Cursor",
+      "usOriginal": "$20 / $60 / $200",
+      "usCny": 145,
+      "lowRegions": [
+        { "region": "全球统一定价（按美元计费）", "localPrice": "$20/月起（年付8折）", "approxCny": 116, "note": "无低价区套利；官方年付约 $16/月，部分支持支付宝" }
+      ],
+      "officialUrl": "https://www.cursor.com/pricing"
+    },
+    {
+      "service": "SuperGrok",
+      "vendor": "xAI",
+      "usOriginal": "$30.00/月",
+      "usCny": 217.5,
+      "lowRegions": [
+        { "region": "X Premium+ 捆绑/低价区 App Store", "localPrice": "按区不同（约 $16–$30）", "approxCny": 120, "note": "不同地区 App Store / 网页端定价差异明显" }
+      ],
+      "officialUrl": "https://grok.com"
+    }
+  ],
+  "cardShopSources": [
+    {
+      "id": "tuzifaka",
+      "name": "兔子发卡 (tuzifaka.net)",
+      "type": "dujiaoka-cardbody",
+      "enabled": true,
+      "url": "https://tuzifaka.net/",
+      "aiOnly": true,
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "sorryios",
+      "name": "Sorryios 独角发卡 (sorryios.vip)",
+      "type": "dujiaoka-cartzilla",
+      "enabled": true,
+      "url": "https://sorryios.vip/",
+      "aiOnly": true,
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "chatgpt1yuan",
+      "name": "ChatGPT1Yuan 发卡 (chatgpt1yuan.com)",
+      "type": "dujiaoka-hyper",
+      "enabled": true,
+      "url": "https://chatgpt1yuan.com/",
+      "aiOnly": true,
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "aiacct",
+      "name": "AI成品号网 (aiacct.top)",
+      "type": "zblog-xccard",
+      "enabled": true,
+      "url": "https://aiacct.top/",
+      "aiOnly": true,
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "dgtsell",
+      "name": "DGT Store (dgtsell.com)",
+      "type": "next-dgtsell",
+      "enabled": true,
+      "url": "https://dgtsell.com/products",
+      "aiOnly": true,
+      "payment": "支付宝 / 微信 / 对公"
+    },
+    {
+      "id": "tiancexai",
+      "name": "天策AI自助发卡 (tiancexai.com)",
+      "type": "json-ld",
+      "enabled": true,
+      "url": "https://tiancexai.com/",
+      "aiOnly": true,
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "xiaoheiwan",
+      "name": "小黑丸 AI 升级 (xiaoheiwan.com)",
+      "type": "xiaoheiwan",
+      "enabled": true,
+      "url": "https://upgrade.xiaoheiwan.com/",
+      "aiOnly": true,
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "payforgpt",
+      "name": "PayForGPT 代充 (payforgpt.com)",
+      "type": "json-ld",
+      "enabled": true,
+      "url": "https://payforgpt.com/",
+      "aiOnly": true,
+      "payment": "支付宝 / 微信 / 可开票"
+    },
+    {
+      "id": "payforchat",
+      "name": "PayForChat (payforchat.com)",
+      "type": "json-ld",
+      "enabled": true,
+      "url": "https://payforchat.com/",
+      "aiOnly": true,
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "riseming",
+      "name": "小铭的AI铺 (riseming.me)",
+      "type": "riseming-sku",
+      "enabled": true,
+      "url": "https://riseming.me/",
+      "aiOnly": true,
+      "payment": "微信 / 支付宝"
+    },
+    {
+      "id": "yaoyao",
+      "name": "瑶瑶 AI 商城 (yaoyao.chat)",
+      "type": "yaoyao-h2",
+      "enabled": true,
+      "url": "https://yaoyao.chat/",
+      "aiOnly": true,
+      "payment": "支付宝 / 微信"
+    },
+    {
+      "id": "upclaude",
+      "name": "UpClaude 代充 (upclaude.com)",
+      "type": "json-ld",
+      "enabled": true,
+      "url": "https://upclaude.com/",
+      "aiOnly": true,
+      "payment": "微信 / 支付宝"
+    },
+    {
+      "id": "getgpt",
+      "name": "GETGPT Pro 代充 (getgpt.pro)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://getgpt.pro/",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 个人原号官方代充 (GETGPT Pro)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "ChatGPT\\s*Plus[^¥￥]{0,40}[¥￥]\\s*(\\d+(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "官方正规代充，免密码自助",
+          "notes": "从 getgpt.pro 首页实时抓取的 Plus 代充价"
+        },
+        {
+          "title": "ChatGPT Pro 100 (5x) 官方代充 (GETGPT Pro)",
+          "product": "ChatGPT Pro 5x ($100)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "ChatGPT\\s*Pro\\s*100[^¥￥]{0,40}[¥￥]\\s*(\\d+(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "官方正规代充，免密码自助",
+          "notes": "从 getgpt.pro 首页实时抓取的 Pro 100 代充价"
+        },
+        {
+          "title": "ChatGPT Pro 200 (20x) 官方代充 (GETGPT Pro)",
+          "product": "ChatGPT Pro 20x ($200)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "ChatGPT\\s*Pro\\s*200[^¥￥]{0,40}[¥￥]\\s*(\\d+(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "官方正规代充，免密码自助",
+          "notes": "从 getgpt.pro 首页实时抓取的 Pro 200 代充价"
+        }
+      ]
+    },
+    {
+      "id": "aichongzhi",
+      "name": "AIchongzhi 代充 (aichongzhi.org)",
+      "type": "html-pattern",
+      "enabled": true,
+      "url": "https://aichongzhi.org/chatgpt/",
+      "payment": "支付宝 / 微信",
+      "patterns": [
+        {
+          "title": "ChatGPT Plus 会员官方代充 (AIchongzhi)",
+          "product": "ChatGPT Plus",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "Plus[^¥￥]{0,50}[¥￥]\\s*(\\d+(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "以收银台卖方说明为准",
+          "notes": "从 aichongzhi.org/chatgpt/ 实时抓取的 Plus 代充价"
+        },
+        {
+          "title": "ChatGPT Pro 5x ($100) 官方代充 (AIchongzhi)",
+          "product": "ChatGPT Pro 5x ($100)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "(?:5x|100)[^¥￥]{0,50}[¥￥]\\s*(\\d{3,4}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "以收银台卖方说明为准",
+          "notes": "从 aichongzhi.org/chatgpt/ 实时抓取的 Pro 5x 代充价"
+        },
+        {
+          "title": "ChatGPT Pro 20x ($200) 官方代充 (AIchongzhi)",
+          "product": "ChatGPT Pro 20x ($200)",
+          "category": "chatgpt",
+          "vendor": "OpenAI",
+          "form": "独享代充",
+          "regex": "(?:20x|200)[^¥￥]{0,50}[¥￥]\\s*(1\\d{3}(?:\\.\\d{1,2})?)",
+          "riskLevel": "low",
+          "warranty": "以收银台卖方说明为准",
+          "notes": "从 aichongzhi.org/chatgpt/ 实时抓取的 Pro 20x 代充价"
+        }
+      ]
+    },
+    {
+      "id": "example-cardshop-json",
+      "name": "自定义公开卡网 JSON 适配器（示例）",
+      "type": "json-feed",
+      "enabled": false,
+      "url": "https://your-cardshop-endpoint.example/api/products",
+      "fieldMap": {
+        "listPath": "data",
+        "title": "name",
+        "priceCny": "price",
+        "stock": "stock",
+        "url": "buy_url"
+      },
+      "notes": "填入任意公开无鉴权发卡网 JSON 地址并将 enabled 改为 true 即可自动采集"
+    }
+  ],
+  "telegramChannels": [
+    {
+      "id": "tg-66code",
+      "username": "codesixsixsix",
+      "label": "TG · 66code 频道",
+      "enabled": true,
+      "categoryHint": "relay",
+      "notes": "通过公开 https://t.me/s/codesixsixsix 预览页解析最新活动与报价公告（免登录；海外/GitHub Actions 环境自动连通）"
+    }
+  ],
+  "xFeeds": [
+    {
+      "id": "x-api-search",
+      "name": "X (Twitter) 公开优惠与中转情报源",
+      "type": "x-api-v2",
+      "enabled": false,
+      "bearerTokenEnv": "X_BEARER_TOKEN",
+      "query": "(Claude Code API OR OpenAI relay OR ChatGPT Plus deal) -is:retweet",
+      "notes": "填入官方 X API v2 X_BEARER_TOKEN 并将 enabled 改为 true 后自动抓取；无 Token 时自动读取下方社区核验情报"
+    },
+    {
+      "id": "x-rss-or-json",
+      "name": "X / 开源实测情报",
+      "type": "community-json",
+      "enabled": true,
+      "offers": [
+        {
+          "title": "66code 轻享生图 API (1K · ¥0.005/张)",
+          "product": "AI 生图 API (1K 轻享)",
+          "category": "creative",
+          "vendor": "66code",
+          "sourceType": "x",
+          "sourceName": "X / GitHub 开源实测情报",
+          "form": "按量 API",
+          "priceCny": 5,
+          "originalPrice": "¥0.005/张（¥5 = 1000 张 1K）",
+          "billingCycle": "按量不设有效期",
+          "warranty": "公开价目与探活接口免登录可查",
+          "riskLevel": "low",
+          "payment": "支付宝 / USDT",
+          "url": "https://66code.cc",
+          "notes": "7 个 gpt-image-*-lite 1K SKU（gpt-image-2-lite / 2.5-lite / 2.6-lite 系列）；仅限上游支持地区（不含中国大陆）"
+        }
+      ]
+    }
+  ]
+}
